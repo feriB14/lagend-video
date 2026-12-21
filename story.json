@@ -1,0 +1,19 @@
+{
+  "title": "Legenda Nusantara",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Pada zaman dahulu kala, di sebuah kerajaan di Nusantara...",
+      "subtitle": "Pada zaman dahulu kala",
+      "visual": "Istana kuno di tepi laut",
+      "duration": 5
+    },
+    {
+      "id": 2,
+      "narration": "Seorang pahlawan gagah berani berdiri di hadapan rakyatnya.",
+      "subtitle": "Seorang pahlawan gagah berani",
+      "visual": "Pahlawan berdiri di lapangan istana",
+      "duration": 5
+    }
+  ]
+}
