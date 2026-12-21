@@ -3,9 +3,9 @@ import {
   AbsoluteFill,
   Sequence,
   Audio,
-  staticFile,
   interpolate,
   spring,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -18,11 +18,7 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const fadeIn = interpolate(frame, [0, fps * 0.6], [0, 1], {
     extrapolateRight: "clamp",
   });
-  const slideUp = spring({
-    frame,
-    fps,
-    config: { damping: 200 },
-  });
+  const slideUp = spring({ frame, fps, config: { damping: 200 } });
   const translateY = interpolate(slideUp, [0, 1], [60, 0]);
   const goldLineWidth = interpolate(frame, [0, fps * 1.2], [0, 300], {
     extrapolateRight: "clamp",
@@ -51,7 +47,6 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
       >
         {scene.visual}
       </div>
-
       <div
         style={{
           width: goldLineWidth,
@@ -60,7 +55,6 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
           marginBottom: 40,
         }}
       />
-
       <div
         style={{
           color: "#ffffff",
@@ -74,7 +68,6 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
       >
         {scene.subtitle}
       </div>
-
       <Audio src={staticFile(`audio/scene-${scene.id}.mp3`)} />
     </AbsoluteFill>
   );

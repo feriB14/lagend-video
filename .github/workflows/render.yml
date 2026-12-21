@@ -25,6 +25,8 @@ jobs:
           pip install edge-tts
       - name: Generate audio & sync durations
         run: python generate_audio.py
+      - name: Check audio files
+        run: ls -la public/audio/
       - name: Render video
         run: npx remotion render StoryVideo out/video.mp4
       - uses: actions/upload-artifact@v4
