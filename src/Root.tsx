@@ -7,7 +7,7 @@ import { StoryData } from "./types";
 const story = storyData as StoryData;
 const fps = 30;
 const totalDuration = story.scenes.reduce(
-  (acc, s) => acc + s.duration * fps,
+  (acc, s) => acc + Math.round(s.duration * fps),
   0
 );
 

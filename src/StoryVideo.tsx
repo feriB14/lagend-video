@@ -81,9 +81,10 @@ export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {story.scenes.map((scene) => {
         const from = offset;
-        offset += Math.ceil(scene.duration * fps);
+        const dur = Math.round(scene.duration * fps);
+        offset += dur;
         return (
-          <Sequence key={scene.id} from={from} durationInFrames={Math.ceil(scene.duration * fps)}>
+          <Sequence key={scene.id} from={from} durationInFrames={dur}>
             <SceneView scene={scene} />
           </Sequence>
         );
