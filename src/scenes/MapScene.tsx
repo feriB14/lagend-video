@@ -1,7 +1,7 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 import { MapCoord, MapPoint } from "../types";
-import { DARK, GOLD, useSceneSpeed } from "./shared";
+import { DARK, GOLD, useSceneSpeed, useSceneMeta } from "./shared";
 
 const MAP_W = 2160;
 const MAP_H = 1080;
@@ -12,14 +12,12 @@ const project = (lat: number, lon: number) => {
   return { x, y };
 };
 
-// Interpolasi sepanjang polyline rute berdasarkan t (0..1)
 const pointAlongRoute = (points: MapPoint[], t: number) => {
   if (points.length === 0) return { x: 0, y: 0 };
   if (points.length === 1) {
     const p = project(points[0].lat, points[0].lon);
     return { x: p.x, y: p.y };
   }
-  // hitung panjang tiap segmen
   const pts = points.map((p) => project(p.lat, p.lon));
   const segLen: number[] = [];
   let total = 0;
@@ -48,8 +46,16 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const speed = useSceneSpeed();
-  const zoomBase = coord.zoom ?? 2.2;
-  const zoom = zoomBase + Math.sin(frame * speed * 0.05) * 0.05;
+  const meta = useSceneMeta();
+
+  const zoomTarget = coord.zoom ?? 2.2;
+  const zoom = meta.continuingMap
+    ? interpolate(frame, [0, durationInFrames], [zoomTarget * 0.85, zoomTarget], {
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      })
+    : zoomTarget + Math.sin(frame * speed * 0.05) * 0.05;
+
   const pulse = 1 + Math.sin(frame * speed * 0.25) * 0.25;
 
   const W = 1080;
@@ -62,11 +68,9 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
   const route = coord.route ?? [];
   const routePts = route.map((p) => project(p.lat, p.lon));
 
-  // progres kapal: dari 0 ke 1 selama adegan, mulai sedikit tertunda
   const t = Math.min(1, Math.max(0, frame / (durationInFrames - 4)));
   const ship = routePts.length >= 2 ? pointAlongRoute(route, t) : null;
 
-  // arah kapal (derajat) berdasar segmen terdekat
   let heading = 0;
   if (ship && routePts.length >= 2) {
     const eps = 0.01;
@@ -106,7 +110,6 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
           <path d="M1280,240 Q1520,180 1760,260 Q1840,380 1700,480 Q1520,500 1400,440 Q1280,400 1240,320 Z" fill="#5c472c" />
           <path d="M1720,680 Q1880,660 1960,740 Q1920,840 1800,840 Q1700,800 1720,680 Z" fill="#5c472c" />
 
-          {/* rute perjalanan */}
           {routePts.length >= 2 && (
             <path
               d={routePath}
@@ -119,7 +122,6 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
             />
           )}
 
-          {/* marker titik rute */}
           {routePts.map((p, i) => {
             const isEnd = i === 0 || i === routePts.length - 1;
             const isStart = i === 0;
@@ -145,7 +147,6 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
             );
           })}
 
-          {/* kapal bergerak sepanjang rute */}
           {ship && (
             <g transform={`translate(${ship.x}, ${ship.y}) rotate(${heading})`}>
               <path d="M-34,8 Q0,26 34,8 L24,-8 L-24,-8 Z" fill={DARK} />
@@ -156,7 +157,6 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
             </g>
           )}
 
-          {/* penanda utama jika tidak ada rute */}
           {routePts.length < 2 && (
             <>
               <circle cx={x} cy={y} r={44 * pulse} fill="none" stroke="#d90429" strokeWidth="6" />

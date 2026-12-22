@@ -20,6 +20,15 @@ export const SceneSpeedProvider: React.FC<{ durationSec: number; children: React
   return <SpeedContext.Provider value={speed}>{children}</SpeedContext.Provider>;
 };
 
+// Meta untuk peta berurutan
+export type SceneMeta = { continuingMap: boolean };
+const SceneMetaContext = createContext<SceneMeta>({ continuingMap: false });
+export const useSceneMeta = () => useContext(SceneMetaContext);
+export const SceneMetaProvider: React.FC<{ meta: SceneMeta; children: React.ReactNode }> = ({
+  meta,
+  children,
+}) => <SceneMetaContext.Provider value={meta}>{children}</SceneMetaContext.Provider>;
+
 export const SkyDefs: React.FC<{ id: string }> = ({ id }) => (
   <defs>
     <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">

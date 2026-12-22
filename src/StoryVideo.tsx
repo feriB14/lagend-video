@@ -9,8 +9,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { StoryData, SceneData, WordData } from "./types";
-import { resolveSceneComponent, SceneSpeedProvider } from "./scenes";
+import { StoryData, SceneData, ChunkData } from "./types";
+import { resolveSceneComponent, SceneSpeedProvider, SceneMetaProvider } from "./scenes";
 
 const GOLD = "#ffd166";
 const FB_BLUE = "#1877F2";
@@ -32,7 +32,7 @@ const TitleCard: React.FC<{ title: string; kicker?: string; hook?: string }> = (
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const tracking = interpolate(frame, [0, fps * 1.6], [14, 6], {
+  const tracking = interpolate(frame, [0, fps * 1.6], [16, 6], {
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
@@ -54,13 +54,13 @@ const TitleCard: React.FC<{ title: string; kicker?: string; hook?: string }> = (
         overflow: "hidden",
       }}
     >
-      <AbsoluteFill style={{ opacity: 0.25 }}>
+      <AbsoluteFill style={{ opacity: 0.3 }}>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
           {Array.from({ length: 18 }).map((_, i) => (
-            <line key={`v${i}`} x1={540} y1={960} x2={-400 + i * 120} y2={1920} stroke={GOLD} strokeWidth="1" opacity="0.18" />
+            <line key={`v${i}`} x1={540} y1={960} x2={-400 + i * 120} y2={1920} stroke={GOLD} strokeWidth="1" opacity="0.2" />
           ))}
           {Array.from({ length: 9 }).map((_, i) => (
-            <line key={`h${i}`} x1={0} y1={1080 + i * 90} x2={1080} y2={1080 + i * 90} stroke={GOLD} strokeWidth="1" opacity="0.14" />
+            <line key={`h${i}`} x1={0} y1={1080 + i * 90} x2={1080} y2={1080 + i * 90} stroke={GOLD} strokeWidth="1" opacity="0.16" />
           ))}
         </svg>
       </AbsoluteFill>
@@ -71,7 +71,7 @@ const TitleCard: React.FC<{ title: string; kicker?: string; hook?: string }> = (
           width: 900,
           height: 900,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,209,102,0.14) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(255,209,102,0.16) 0%, transparent 70%)",
           top: "32%",
         }}
       />
@@ -149,6 +149,10 @@ const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
+  const slide = interpolate(frame, [0, fps * 0.7], [40, 0], {
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
   return (
     <AbsoluteFill
       style={{
@@ -159,99 +163,109 @@ const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
         opacity,
       }}
     >
-      <div
-        style={{
-          color: GOLD,
-          fontSize: 24,
-          letterSpacing: 10,
-          textTransform: "uppercase",
-          fontWeight: 700,
-          marginBottom: 28,
-          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-        }}
-      >
-        TERIMA KASIH
-      </div>
-      <div
-        style={{
-          color: "#f7f4ee",
-          fontSize: 58,
-          fontWeight: 800,
-          textAlign: "center",
-          lineHeight: 1.3,
-          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-          maxWidth: 880,
-        }}
-      >
-        {cta}
-      </div>
-      <div
-        style={{
-          marginTop: 38,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          padding: "10px 18px",
-          backgroundColor: "rgba(255, 255, 255, 0.06)",
-          borderRadius: 999,
-          border: `2px solid ${FB_BLUE}`,
-        }}
-      >
-        <svg width="26" height="26" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="12" fill={FB_BLUE} />
-          <path
-            d="M13.5 7.5h1.8V5.2c-.3 0-1.2-.1-2.2-.1-2.1 0-3.6 1.3-3.6 3.7V10H8v2.5h1.5V19h2.7v-6.5h2.2l.3-2.5h-2.5V9.1c0-.9.3-1.6 1.3-1.6z"
-            fill="#fff"
-          />
-        </svg>
-        <span
+      <div style={{ transform: `translateY(${slide}px)`, textAlign: "center" }}>
+        <div
           style={{
-            color: "#f2ecff",
-            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-            fontSize: 22,
+            color: GOLD,
+            fontSize: 24,
+            letterSpacing: 10,
+            textTransform: "uppercase",
             fontWeight: 700,
-            letterSpacing: 1,
+            marginBottom: 28,
+            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
           }}
         >
-          {HANDLE}
-        </span>
+          TERIMA KASIH
+        </div>
+        <div
+          style={{
+            color: "#f7f4ee",
+            fontSize: 58,
+            fontWeight: 800,
+            textAlign: "center",
+            lineHeight: 1.3,
+            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+            maxWidth: 880,
+            margin: "0 auto",
+          }}
+        >
+          {cta}
+        </div>
+        <div
+          style={{
+            marginTop: 38,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "10px 18px",
+            backgroundColor: "rgba(255, 255, 255, 0.06)",
+            borderRadius: 999,
+            border: `2px solid ${FB_BLUE}`,
+          }}
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="12" fill={FB_BLUE} />
+            <path
+              d="M13.5 7.5h1.8V5.2c-.3 0-1.2-.1-2.2-.1-2.1 0-3.6 1.3-3.6 3.7V10H8v2.5h1.5V19h2.7v-6.5h2.2l.3-2.5h-2.5V9.1c0-.9.3-1.6 1.3-1.6z"
+              fill="#fff"
+            />
+          </svg>
+          <span
+            style={{
+              color: "#f2ecff",
+              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: 1,
+            }}
+          >
+            {HANDLE}
+          </span>
+        </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-const WordLine: React.FC<{ words: WordData[]; activeIndex: number }> = ({ words, activeIndex }) => {
+const ChunkCaption: React.FC<{ chunk: ChunkData; activeWordIndex: number; enter: number; exit: number; textOpacity: number }> = ({
+  chunk,
+  activeWordIndex,
+  enter,
+  exit,
+  textOpacity,
+}) => {
+  const opacity = enter * exit * textOpacity;
   return (
     <div
       style={{
-        display: "flex",
+        display: "inline-flex",
         flexWrap: "wrap",
         justifyContent: "center",
-        gap: "12px 18px",
+        gap: "6px 12px",
         maxWidth: 920,
         fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-        fontSize: 48,
-        lineHeight: 1.45,
+        fontSize: 46,
+        lineHeight: 1.35,
         textAlign: "center",
-        backgroundColor: "rgba(15, 11, 28, 0.78)",
-        border: `2px solid ${GOLD}`,
-        borderRadius: 24,
-        padding: "24px 34px",
+        backgroundColor: "rgba(12, 9, 24, 0.72)",
+        borderRadius: 14,
+        padding: "10px 20px",
+        opacity,
+        transform: `translateY(${(1 - enter) * 16}px)`,
       }}
     >
-      {words.map((w, i) => {
-        const isActive = i === activeIndex;
-        const isPast = i < activeIndex;
+      {chunk.words.map((w, i) => {
+        const isActive = i === activeWordIndex;
+        const isPast = i < activeWordIndex;
         return (
           <span
             key={i}
             style={{
-              color: isActive ? "#ffe066" : isPast ? "#f7e7c4" : "#b8a9c9",
-              opacity: isActive ? 1 : isPast ? 0.75 : 0.35,
-              transform: `scale(${isActive ? 1.12 : 1})`,
+              color: isActive ? "#ffe066" : isPast ? "#f7e7c4" : "#cbbcdc",
+              opacity: isActive ? 1 : isPast ? 0.85 : 0.45,
               display: "inline-block",
               fontWeight: isActive ? 800 : 600,
-              textShadow: isActive ? "0 0 22px rgba(255, 224, 102, 0.95)" : "none",
+              textShadow: isActive ? "0 0 18px rgba(255, 224, 102, 0.9)" : "none",
             }}
           >
             {w.text}
@@ -262,7 +276,11 @@ const WordLine: React.FC<{ words: WordData[]; activeIndex: number }> = ({ words,
   );
 };
 
-const SceneView: React.FC<{ scene: SceneData; totalFrames: number }> = ({ scene, totalFrames }) => {
+const SceneView: React.FC<{
+  scene: SceneData;
+  totalFrames: number;
+  continuingMap: boolean;
+}> = ({ scene, totalFrames, continuingMap }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -279,59 +297,124 @@ const SceneView: React.FC<{ scene: SceneData; totalFrames: number }> = ({ scene,
     easing: Easing.inOut(Easing.cubic),
   });
 
-  const SceneComp = resolveSceneComponent(scene);
-  const words = scene.words ?? [];
-  const timeSec = frame / fps;
+  // Teks: masuk setelah visual mulai terlihat, keluar lebih awal
+  const textInStart = fps * 0.35;
+  const textInEnd = fps * 0.9;
+  const textOutStart = totalFrames - fps * 0.55;
+  const textOutEnd = totalFrames - fps * 0.15;
 
-  let activeIndex = -1;
-  for (let i = 0; i < words.length; i++) {
-    if (timeSec >= words[i].start && timeSec <= words[i].end + 0.08) {
-      activeIndex = i;
+  const textIn = interpolate(frame, [textInStart, textInEnd], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const textOut = interpolate(frame, [textOutStart, textOutEnd], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.in(Easing.cubic),
+  });
+  const textOpacity = textIn * textOut;
+
+  const SceneComp = resolveSceneComponent(scene, { continuingMap });
+  const timeSec = frame / fps;
+  const chunks = scene.chunks ?? [];
+
+  let activeChunkIdx = -1;
+  for (let i = 0; i < chunks.length; i++) {
+    if (timeSec >= chunks[i].start - 0.05 && timeSec <= chunks[i].end + 0.15) {
+      activeChunkIdx = i;
       break;
     }
   }
+  const activeChunk = activeChunkIdx >= 0 ? chunks[activeChunkIdx] : null;
+
+  let activeWordIndex = -1;
+  if (activeChunk) {
+    for (let i = 0; i < activeChunk.words.length; i++) {
+      if (timeSec >= activeChunk.words[i].start && timeSec <= activeChunk.words[i].end + 0.08) {
+        activeWordIndex = i;
+        break;
+      }
+    }
+    if (activeWordIndex === -1) {
+      for (let i = activeChunk.words.length - 1; i >= 0; i--) {
+        if (timeSec >= activeChunk.words[i].end) {
+          activeWordIndex = i;
+          break;
+        }
+      }
+    }
+  }
+
+  let chunkEnter = 1;
+  let chunkExit = 1;
+  if (activeChunk) {
+    chunkEnter = interpolate(timeSec, [activeChunk.start - 0.05, activeChunk.start + 0.15], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    chunkExit = interpolate(timeSec, [activeChunk.end, activeChunk.end + 0.2], [1, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  }
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn * fadeOut }}>
-      <SceneSpeedProvider durationSec={scene.duration}>
-        <SceneComp />
-      </SceneSpeedProvider>
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      {/* Layer visual */}
+      <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
+        <SceneSpeedProvider durationSec={scene.duration}>
+          <SceneMetaProvider meta={{ continuingMap }}>
+            <SceneComp />
+          </SceneMetaProvider>
+        </SceneSpeedProvider>
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(to top, rgba(12, 8, 24, 0.9) 0%, rgba(12, 8, 24, 0.5) 30%, transparent 58%)",
+          }}
+        />
+      </AbsoluteFill>
 
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(to top, rgba(12, 8, 24, 0.88) 0%, rgba(12, 8, 24, 0.45) 28%, transparent 55%)",
-        }}
-      />
-
+      {/* Layer teks, fade sendiri */}
       <AbsoluteFill
         style={{
           justifyContent: "flex-end",
           alignItems: "center",
-          paddingBottom: 180,
+          paddingBottom: 160,
           paddingLeft: 60,
           paddingRight: 60,
+          opacity: textOpacity,
         }}
       >
         <div
           style={{
             color: "#1a122b",
             backgroundColor: GOLD,
-            fontSize: 26,
+            fontSize: 24,
             fontWeight: 800,
             fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
             letterSpacing: 4,
             textTransform: "uppercase",
-            padding: "8px 24px",
+            padding: "6px 20px",
             borderRadius: 999,
-            marginBottom: 20,
+            marginBottom: 18,
             textAlign: "center",
+            transform: `translateY(${(1 - textIn) * 16}px)`,
           }}
         >
           {scene.visual}
         </div>
 
-        <WordLine words={words} activeIndex={activeIndex} />
+        {activeChunk ? (
+          <ChunkCaption
+            chunk={activeChunk}
+            activeWordIndex={activeWordIndex}
+            enter={chunkEnter}
+            exit={chunkExit}
+            textOpacity={1}
+          />
+        ) : null}
       </AbsoluteFill>
 
       <Audio src={staticFile(`audio/scene-${scene.id}.mp3`)} />
@@ -339,10 +422,16 @@ const SceneView: React.FC<{ scene: SceneData; totalFrames: number }> = ({ scene,
   );
 };
 
-const TransitionVeil: React.FC<{ switchFrames: number[]; fps: number }> = ({ switchFrames, fps }) => {
+const TransitionVeil: React.FC<{
+  switchFrames: number[];
+  skipFrames: number[];
+  fps: number;
+}> = ({ switchFrames, skipFrames, fps }) => {
   const frame = useCurrentFrame();
   let opacity = 0;
   for (const sf of switchFrames) {
+    // lewati jika frame ini berada dalam daftar skip (pergantian peta ke peta)
+    if (skipFrames.some((x) => Math.abs(x - sf) < 0.5)) continue;
     const dist = Math.abs(frame - sf);
     const range = fps * 0.45;
     if (dist < range) {
@@ -435,15 +524,26 @@ export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
 
   let offset = titleDuration;
   const switchFrames: number[] = [titleDuration];
+  const skipVeilFrames: number[] = [];
 
-  const seqs = story.scenes.map((scene) => {
+  // Hitung apakah adegan sebelumnya/berikutnya juga peta
+  const isMap = (s?: SceneData) => !!s && !!s.map;
+
+  const seqs = story.scenes.map((scene, idx) => {
     const from = offset;
     const dur = Math.max(1, Math.round(scene.duration * fps));
     offset += dur;
     switchFrames.push(offset);
+
+    const continuingMap = idx > 0 && isMap(scene) && isMap(story.scenes[idx - 1]);
+    if (continuingMap) {
+      // titik pergantian ini (batas awal scene ini) dilewati veil
+      skipVeilFrames.push(from);
+    }
+
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur}>
-        <SceneView scene={scene} totalFrames={dur} />
+        <SceneView scene={scene} totalFrames={dur} continuingMap={continuingMap} />
       </Sequence>
     );
   });
@@ -470,7 +570,7 @@ export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
         </Sequence>
       ) : null}
 
-      <TransitionVeil switchFrames={switchFrames} fps={fps} />
+      <TransitionVeil switchFrames={switchFrames} skipFrames={skipVeilFrames} fps={fps} />
       <ProgressBar />
       <Watermark />
     </AbsoluteFill>

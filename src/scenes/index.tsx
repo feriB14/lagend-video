@@ -1,6 +1,6 @@
 import React from "react";
 import { SceneData } from "../types";
-import { SceneSpeedProvider } from "./shared";
+import { SceneSpeedProvider, SceneMetaProvider } from "./shared";
 import { SeaScene } from "./SeaScene";
 import { PalaceScene } from "./PalaceScene";
 import { HeroScene } from "./HeroScene";
@@ -18,6 +18,7 @@ import { StormScene } from "./StormScene";
 import { FuneralScene } from "./FuneralScene";
 import { CoronationScene } from "./CoronationScene";
 import { CandiScene } from "./CandiScene";
+import { CandiBuildScene } from "./CandiBuildScene";
 import { PrincessScene } from "./PrincessScene";
 import { KingScene } from "./KingScene";
 import { StonesScene } from "./StonesScene";
@@ -43,6 +44,7 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   funeral: FuneralScene,
   coronation: CoronationScene,
   candi: CandiScene,
+  candiBuild: CandiBuildScene,
   princess: PrincessScene,
   king: KingScene,
   stones: StonesScene,
@@ -50,13 +52,17 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   fire: FireScene,
 };
 
-export { SceneSpeedProvider };
+export { SceneSpeedProvider, SceneMetaProvider };
 
-export const resolveSceneComponent = (scene: SceneData): React.FC<any> => {
+export const resolveSceneComponent = (
+  scene: SceneData,
+  meta: { continuingMap: boolean }
+): React.FC<any> => {
   if (scene.map) {
     const coord = scene.map;
     return () => <MapScene coord={coord} />;
   }
   const key = scene.sceneType ?? "mountain";
-  return SCENE_MAP[key] ?? MountainScene;
+  const Comp = SCENE_MAP[key] ?? MountainScene;
+  return Comp;
 };

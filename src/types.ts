@@ -16,6 +16,7 @@ export type SceneType =
   | "funeral"
   | "coronation"
   | "candi"
+  | "candiBuild"
   | "princess"
   | "king"
   | "stones"
@@ -42,6 +43,12 @@ export type WordData = {
   end: number;
 };
 
+export type ChunkData = {
+  start: number;
+  end: number;
+  words: WordData[];
+};
+
 export type SceneData = {
   id: number;
   narration: string;
@@ -51,6 +58,7 @@ export type SceneData = {
   sceneType?: SceneType;
   map?: MapCoord | null;
   words?: WordData[];
+  chunks?: ChunkData[];
 };
 
 export type StoryData = {
