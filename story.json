@@ -1,53 +1,120 @@
 {
-  "title": "Legenda Roro Jonggrang",
-  "kicker": "EPISODE 01",
-  "hook": "Tahukah kamu, ada candi yang konon dibangun dalam satu malam?",
-  "cta": "Ikuti untuk cerita sejarah dan legenda lainnya setiap minggu.",
+  "title": "Sejarah Lamongan dan Ronggohadi",
+  "kicker": "SEJARAH NUSANTARA",
+  "hook": "Dari sebuah desa kecil, seorang pemimpin bijaksana melahirkan kabupaten legendaris di pesisir utara Jawa Timur.",
+  "cta": "Ikuti kisah sejarah Nusantara lainnya dan bagikan video ini kepada temanmu.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Alkisah, seorang putri bernama Roro Jonggrang tinggal di istana yang megah.",
-      "subtitle": "Roro Jonggrang",
-      "visual": "Putri di istana",
-      "duration": 6,
-      "sceneType": "princess",
-      "map": null
+      "narration": "Pada abad keenam belas, wilayah Lamongan masih berupa daerah pedesaan subur yang berada di bawah pengaruh Kerajaan Giri Kedaton.",
+      "subtitle": "Lamongan di bawah Giri Kedaton",
+      "visual": "Desa kuno Jawa Timur",
+      "sceneType": "village",
+      "map": {
+        "lat": -7.1189,
+        "lon": 112.4167,
+        "label": "Lamongan, Jawa Timur",
+        "zoom": 3
+      }
     },
     {
       "id": 2,
-      "narration": "Raja Bandung Bondowoso ingin mempersunting sang putri.",
-      "subtitle": "Bandung Bondowoso",
-      "visual": "Raja melamar putri",
-      "duration": 6,
-      "sceneType": "king",
+      "narration": "Seorang bangsawan sekaligus ulama bernama Hadi datang mengabdi dan menunjukkan kepemimpinan serta kebijaksanaan yang luar biasa.",
+      "subtitle": "Kedatangan tokoh muda Hadi",
+      "visual": "Pemimpin muda bijaksana",
+      "sceneType": "hero",
       "map": null
     },
     {
       "id": 3,
-      "narration": "Sang putri mengajukan syarat mustahil, yaitu seribu candi dalam satu malam.",
-      "subtitle": "Seribu candi semalam",
-      "visual": "Candi Prambanan",
-      "duration": 7,
-      "sceneType": "candi",
+      "narration": "Karena sifatnya yang sangat ramah, adil, dan mampu mengayomi masyarakat, rakyat setempat menjulukinya dengan sebutan Mbah Lamong.",
+      "subtitle": "Julukan Mbah Lamong",
+      "visual": "Warga menghormati Mbah Lamong",
+      "sceneType": "market",
       "map": null
     },
     {
       "id": 4,
-      "narration": "Raja meminta bantuan makhluk halus menyusun batu demi batu.",
-      "subtitle": "Batu disusun",
-      "visual": "Tumpukan batu",
-      "duration": 6,
-      "sceneType": "stones",
-      "map": null
+      "narration": "Pengaruh Giri Kedaton mulai meredup seiring bangkitnya kekuatan baru dari pedalaman, yaitu Kesultanan Mataram Islam yang kuat.",
+      "subtitle": "Kebangkitan Kesultanan Mataram",
+      "visual": "Istana kerajaan Jawa",
+      "sceneType": "palace",
+      "map": {
+        "lat": -7.8131,
+        "lon": 110.3975,
+        "label": "Mataram Islam",
+        "zoom": 2
+      }
     },
     {
       "id": 5,
-      "narration": "Namun sang putri berhasil menipu agar ayam berkokok sebelum fajar.",
-      "subtitle": "Ayam berkokok",
-      "visual": "Fajar menyingsing",
-      "duration": 6,
-      "sceneType": "rooster",
+      "narration": "Dalam sebuah perjalanan penting, Hadi menghadap Sunan Giri keempat untuk menerima amanat kepemimpinan di wilayah pesisir utara.",
+      "subtitle": "Perjalanan menemui Sunan Giri",
+      "visual": "Perjalanan menuju Giri Kedaton",
+      "sceneType": "journey",
+      "map": {
+        "lat": -7.1436,
+        "lon": 112.5349,
+        "zoom": 3,
+        "label": "Perjalanan ke Giri",
+        "route": [
+          {
+            "lat": -7.1189,
+            "lon": 112.4167,
+            "label": "Lamongan"
+          },
+          {
+            "lat": -7.1683,
+            "lon": 112.6531,
+            "label": "Giri Kedaton"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Tepat pada tanggal dua puluh enam Mei tahun seribu lima ratus enam puluh sembilan, Hadi resmi dilantik menjadi adipati pertama.",
+      "subtitle": "Pelantikan Adipati pertama",
+      "visual": "Upacara penobatan adipati",
+      "sceneType": "coronation",
       "map": null
+    },
+    {
+      "id": 7,
+      "narration": "Ia dianugerahi gelar Tumenggung Surajaya, atau lebih dikenal masyarakat luas dengan nama kehormatan Ronggohadi.",
+      "subtitle": "Gelar Tumenggung Surajaya",
+      "visual": "Pemimpin bergelar Ronggohadi",
+      "sceneType": "king",
+      "map": null
+    },
+    {
+      "id": 8,
+      "narration": "Nama daerah ini kemudian diabadikan menjadi Lamongan sebagai penghormatan abadi terhadap jasa serta keteladanan Mbah Lamong.",
+      "subtitle": "Asal-usul nama Lamongan",
+      "visual": "Musyawarah tetua desa",
+      "sceneType": "council",
+      "map": null
+    },
+    {
+      "id": 9,
+      "narration": "Di bawah kepemimpinan Ronggohadi, Lamongan berkembang pesat menjadi pusat perdagangan dan penyebaran agama Islam yang damai di pesisir Jawa.",
+      "subtitle": "Lamongan berkembang pesat",
+      "visual": "Pasar pesisir ramai",
+      "sceneType": "temple",
+      "map": null
+    },
+    {
+      "id": 10,
+      "narration": "Hingga kini, tanggal dua puluh enam Mei selalu diperingati dengan penuh bangga sebagai Hari Jadi Kabupaten Lamongan.",
+      "subtitle": "Warisan sejarah Lamongan",
+      "visual": "Cahaya fajar Lamongan",
+      "sceneType": "rooster",
+      "map": {
+        "lat": -7.1189,
+        "lon": 112.4167,
+        "label": "Kabupaten Lamongan",
+        "zoom": 4
+      }
     }
   ]
 }

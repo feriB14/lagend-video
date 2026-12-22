@@ -46,7 +46,7 @@ const pointAlongRoute = (points: MapPoint[], t: number) => {
 
 export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { durationInFrames } = useVideoConfig();
   const speed = useSceneSpeed();
   const zoomBase = coord.zoom ?? 2.2;
   const zoom = zoomBase + Math.sin(frame * speed * 0.05) * 0.05;
