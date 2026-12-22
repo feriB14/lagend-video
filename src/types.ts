@@ -14,18 +14,31 @@ export type SceneType =
   | "market"
   | "storm"
   | "funeral"
-  | "coronation";
+  | "coronation"
+  | "candi"
+  | "princess"
+  | "king"
+  | "stones"
+  | "rooster"
+  | "fire";
+
+export type MapPoint = {
+  lat: number;
+  lon: number;
+  label?: string;
+};
 
 export type MapCoord = {
   lat: number;
   lon: number;
   label?: string;
   zoom?: number;
+  route?: MapPoint[];
 };
 
 export type WordData = {
   text: string;
-  start: number; // detik relatif terhadap awal adegan
+  start: number;
   end: number;
 };
 
@@ -42,5 +55,9 @@ export type SceneData = {
 
 export type StoryData = {
   title: string;
+  kicker?: string;
+  hook?: string;
+  cta?: string;
+  outro?: string;
   scenes: SceneData[];
 };

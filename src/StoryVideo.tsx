@@ -16,20 +16,18 @@ const GOLD = "#ffd166";
 const FB_BLUE = "#1877F2";
 const HANDLE = "@fb.com/akang.verri";
 
-const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker }) => {
+const TitleCard: React.FC<{ title: string; kicker?: string; hook?: string }> = ({
+  title,
+  kicker,
+  hook,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const intro = interpolate(frame, [0, fps * 0.8], [0, 1], {
+  const intro = interpolate(frame, [0, fps * 0.7], [0, 1], {
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const out = interpolate(frame, [fps * 2.6, fps * 3], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.in(Easing.cubic),
-  });
-
   const lineGrow = interpolate(frame, [fps * 0.3, fps * 1.4], [0, 1], {
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
@@ -42,7 +40,8 @@ const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const scale = interpolate(frame, [0, fps * 3], [1.04, 1], {
+  const hookOpacity = interpolate(frame, [fps * 1.2, fps * 2], [0, 1], {
+    extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
@@ -50,7 +49,6 @@ const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker
     <AbsoluteFill
       style={{
         background: "radial-gradient(circle at 50% 40%, #1b1730 0%, #07060f 75%)",
-        opacity: intro * out,
         justifyContent: "center",
         alignItems: "center",
         overflow: "hidden",
@@ -78,7 +76,7 @@ const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker
         }}
       />
 
-      <div style={{ transform: `scale(${scale})`, textAlign: "center", padding: "0 80px" }}>
+      <div style={{ textAlign: "center", padding: "0 80px", opacity: intro }}>
         {kicker ? (
           <div
             style={{
@@ -88,7 +86,6 @@ const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker
               textTransform: "uppercase",
               fontWeight: 600,
               marginBottom: 26,
-              opacity: intro,
               fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
             }}
           >
@@ -101,9 +98,9 @@ const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker
             style={{
               transform: `translateY(${maskReveal}%)`,
               color: "#f7f4ee",
-              fontSize: 104,
+              fontSize: 96,
               fontWeight: 800,
-              lineHeight: 1.08,
+              lineHeight: 1.1,
               letterSpacing: tracking,
               fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
               textShadow: "0 8px 60px rgba(0,0,0,0.65)",
@@ -118,9 +115,106 @@ const TitleCard: React.FC<{ title: string; kicker?: string }> = ({ title, kicker
             height: 2,
             width: 380 * lineGrow,
             background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`,
-            margin: "38px auto 0 auto",
+            margin: "34px auto 0 auto",
           }}
         />
+
+        {hook ? (
+          <div
+            style={{
+              marginTop: 42,
+              color: "#e9e2f5",
+              fontSize: 38,
+              lineHeight: 1.4,
+              fontWeight: 500,
+              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+              opacity: hookOpacity,
+              maxWidth: 860,
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          >
+            {hook}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const opacity = interpolate(frame, [0, fps * 0.5], [0, 1], {
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  return (
+    <AbsoluteFill
+      style={{
+        background: "radial-gradient(circle at 50% 50%, #1b1730 0%, #07060f 80%)",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "0 80px",
+        opacity,
+      }}
+    >
+      <div
+        style={{
+          color: GOLD,
+          fontSize: 24,
+          letterSpacing: 10,
+          textTransform: "uppercase",
+          fontWeight: 700,
+          marginBottom: 28,
+          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+        }}
+      >
+        TERIMA KASIH
+      </div>
+      <div
+        style={{
+          color: "#f7f4ee",
+          fontSize: 58,
+          fontWeight: 800,
+          textAlign: "center",
+          lineHeight: 1.3,
+          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+          maxWidth: 880,
+        }}
+      >
+        {cta}
+      </div>
+      <div
+        style={{
+          marginTop: 38,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          padding: "10px 18px",
+          backgroundColor: "rgba(255, 255, 255, 0.06)",
+          borderRadius: 999,
+          border: `2px solid ${FB_BLUE}`,
+        }}
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill={FB_BLUE} />
+          <path
+            d="M13.5 7.5h1.8V5.2c-.3 0-1.2-.1-2.2-.1-2.1 0-3.6 1.3-3.6 3.7V10H8v2.5h1.5V19h2.7v-6.5h2.2l.3-2.5h-2.5V9.1c0-.9.3-1.6 1.3-1.6z"
+            fill="#fff"
+          />
+        </svg>
+        <span
+          style={{
+            color: "#f2ecff",
+            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+            fontSize: 22,
+            fontWeight: 700,
+            letterSpacing: 1,
+          }}
+        >
+          {HANDLE}
+        </span>
       </div>
     </AbsoluteFill>
   );
@@ -164,48 +258,6 @@ const WordLine: React.FC<{ words: WordData[]; activeIndex: number }> = ({ words,
           </span>
         );
       })}
-    </div>
-  );
-};
-
-// Watermark kecil + ikon Facebook, tidak menutupi adegan
-const Watermark: React.FC = () => {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        right: 34,
-        bottom: 26,
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        padding: "8px 14px 8px 10px",
-        backgroundColor: "rgba(10, 8, 20, 0.55)",
-        borderRadius: 999,
-        backdropFilter: "blur(4px)",
-        pointerEvents: "none",
-        zIndex: 20,
-      }}
-    >
-      <svg width="22" height="22" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="12" fill={FB_BLUE} />
-        <path
-          d="M13.5 7.5h1.8V5.2c-.3 0-1.2-.1-2.2-.1-2.1 0-3.6 1.3-3.6 3.7V10H8v2.5h1.5V19h2.7v-6.5h2.2l.3-2.5h-2.5V9.1c0-.9.3-1.6 1.3-1.6z"
-          fill="#fff"
-        />
-      </svg>
-      <span
-        style={{
-          color: "#f2ecff",
-          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-          fontSize: 22,
-          fontWeight: 700,
-          letterSpacing: 1,
-          textShadow: "0 2px 6px rgba(0,0,0,0.8)",
-        }}
-      >
-        {HANDLE}
-      </span>
     </div>
   );
 };
@@ -324,12 +376,66 @@ const ProgressBar: React.FC = () => {
   );
 };
 
+const Watermark: React.FC = () => {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 34,
+        bottom: 26,
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        padding: "8px 14px 8px 10px",
+        backgroundColor: "rgba(10, 8, 20, 0.55)",
+        borderRadius: 999,
+        backdropFilter: "blur(4px)",
+        pointerEvents: "none",
+        zIndex: 20,
+      }}
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="12" fill={FB_BLUE} />
+        <path
+          d="M13.5 7.5h1.8V5.2c-.3 0-1.2-.1-2.2-.1-2.1 0-3.6 1.3-3.6 3.7V10H8v2.5h1.5V19h2.7v-6.5h2.2l.3-2.5h-2.5V9.1c0-.9.3-1.6 1.3-1.6z"
+          fill="#fff"
+        />
+      </svg>
+      <span
+        style={{
+          color: "#f2ecff",
+          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+          fontSize: 22,
+          fontWeight: 700,
+          letterSpacing: 1,
+          textShadow: "0 2px 6px rgba(0,0,0,0.8)",
+        }}
+      >
+        {HANDLE}
+      </span>
+    </div>
+  );
+};
+
 export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
   const { fps } = useVideoConfig();
-  const titleDuration = Math.round(fps * 3);
-  let offset = titleDuration;
 
+  const hookDurationSec = (story as any).hookDuration as number | undefined;
+  const ctaDurationSec = (story as any).ctaDuration as number | undefined;
+
+  const titleDuration = Math.round(
+    story.hook
+      ? Math.max(fps * 3, (hookDurationSec ?? 0) * fps + fps * 1.2)
+      : fps * 3
+  );
+
+  const ctaDuration = story.cta
+    ? Math.round((ctaDurationSec ?? 3) * fps + fps * 1.5)
+    : 0;
+
+  let offset = titleDuration;
   const switchFrames: number[] = [titleDuration];
+
   const seqs = story.scenes.map((scene) => {
     const from = offset;
     const dur = Math.max(1, Math.round(scene.duration * fps));
@@ -342,13 +448,27 @@ export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
     );
   });
 
+  const ctaFrom = offset;
+  if (story.cta) {
+    offset += ctaDuration;
+    switchFrames.push(offset);
+  }
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <Sequence from={0} durationInFrames={titleDuration}>
-        <TitleCard title={story.title} kicker={(story as any).kicker} />
+        <TitleCard title={story.title} kicker={story.kicker} hook={story.hook} />
+        {story.hook ? <Audio src={staticFile("audio/hook.mp3")} /> : null}
       </Sequence>
 
       {seqs}
+
+      {story.cta ? (
+        <Sequence from={ctaFrom} durationInFrames={ctaDuration}>
+          <CtaCard cta={story.cta} />
+          <Audio src={staticFile("audio/cta.mp3")} />
+        </Sequence>
+      ) : null}
 
       <TransitionVeil switchFrames={switchFrames} fps={fps} />
       <ProgressBar />

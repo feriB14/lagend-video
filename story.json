@@ -1,34 +1,53 @@
 {
-  "title": "Legenda Nusantara",
+  "title": "Legenda Roro Jonggrang",
+  "kicker": "EPISODE 01",
+  "hook": "Tahukah kamu, ada candi yang konon dibangun dalam satu malam?",
+  "cta": "Ikuti untuk cerita sejarah dan legenda lainnya setiap minggu.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Pada zaman dahulu kala, di sebuah kerajaan di Nusantara...",
-      "subtitle": "Pada zaman dahulu kala",
-      "visual": "Istana kuno di tepi laut",
-      "duration": 5,
-      "sceneType": "palace"
+      "narration": "Alkisah, seorang putri bernama Roro Jonggrang tinggal di istana yang megah.",
+      "subtitle": "Roro Jonggrang",
+      "visual": "Putri di istana",
+      "duration": 6,
+      "sceneType": "princess",
+      "map": null
     },
     {
       "id": 2,
-      "narration": "Seorang pahlawan gagah berani berdiri di hadapan rakyatnya.",
-      "subtitle": "Seorang pahlawan gagah berani",
-      "visual": "Pahlawan berdiri di lapangan istana",
-      "duration": 5,
-      "sceneType": "hero"
+      "narration": "Raja Bandung Bondowoso ingin mempersunting sang putri.",
+      "subtitle": "Bandung Bondowoso",
+      "visual": "Raja melamar putri",
+      "duration": 6,
+      "sceneType": "king",
+      "map": null
     },
     {
       "id": 3,
-      "narration": "Kapal-kapal dagang berlayar menyusuri Selat Malaka.",
-      "subtitle": "Menyusuri Selat Malaka",
-      "visual": "Peta Selat Malaka",
-      "duration": 5,
-      "map": {
-        "lat": 2.5,
-        "lon": 101.5,
-        "label": "Selat Malaka",
-        "zoom": 1.2
-      }
+      "narration": "Sang putri mengajukan syarat mustahil, yaitu seribu candi dalam satu malam.",
+      "subtitle": "Seribu candi semalam",
+      "visual": "Candi Prambanan",
+      "duration": 7,
+      "sceneType": "candi",
+      "map": null
+    },
+    {
+      "id": 4,
+      "narration": "Raja meminta bantuan makhluk halus menyusun batu demi batu.",
+      "subtitle": "Batu disusun",
+      "visual": "Tumpukan batu",
+      "duration": 6,
+      "sceneType": "stones",
+      "map": null
+    },
+    {
+      "id": 5,
+      "narration": "Namun sang putri berhasil menipu agar ayam berkokok sebelum fajar.",
+      "subtitle": "Ayam berkokok",
+      "visual": "Fajar menyingsing",
+      "duration": 6,
+      "sceneType": "rooster",
+      "map": null
     }
   ]
 }
