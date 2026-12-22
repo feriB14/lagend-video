@@ -6,10 +6,10 @@ import { StoryData } from "./types";
 
 const story = storyData as StoryData;
 const fps = 30;
-const totalDuration = story.scenes.reduce(
-  (acc, s) => acc + Math.round(s.duration * fps),
-  0
-);
+const titleDuration = Math.round(fps * 3);
+const totalDuration =
+  titleDuration +
+  story.scenes.reduce((acc, s) => acc + Math.round(s.duration * fps), 0);
 
 export const RemotionRoot: React.FC = () => {
   return (
