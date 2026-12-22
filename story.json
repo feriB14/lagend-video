@@ -6,14 +6,24 @@
       "narration": "Pada zaman dahulu kala, di sebuah kerajaan di Nusantara...",
       "subtitle": "Pada zaman dahulu kala",
       "visual": "Istana kuno di tepi laut",
-      "duration": 5
+      "duration": 5,
+      "sceneType": "palace"
     },
     {
       "id": 2,
       "narration": "Seorang pahlawan gagah berani berdiri di hadapan rakyatnya.",
       "subtitle": "Seorang pahlawan gagah berani",
       "visual": "Pahlawan berdiri di lapangan istana",
-      "duration": 5
+      "duration": 5,
+      "sceneType": "hero"
+    },
+    {
+      "id": 3,
+      "narration": "Kapal-kapal dagang berlayar menyusuri Selat Malaka.",
+      "subtitle": "Menyusuri Selat Malaka",
+      "visual": "Peta Selat Malaka",
+      "duration": 5,
+      "map": { "lat": 2.5, "lon": 101.5, "label": "Selat Malaka", "zoom": 1.2 }
     }
   ]
 }
