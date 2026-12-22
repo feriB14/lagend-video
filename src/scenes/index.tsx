@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate, spring, useVideoConfig } from "remotion";
 import { SceneData, MapCoord } from "../types";
 
@@ -10,7 +10,16 @@ const SKY_TOP = "#c9a7c7";
 const SKY_MID = "#8a78ad";
 const SKY_BOT = "#33305a";
 
-const SPEED = 0.35;
+const SpeedContext = createContext<number>(0.35);
+const useSceneSpeed = () => useContext(SpeedContext);
+
+export const SceneSpeedProvider: React.FC<{ durationSec: number; children: React.ReactNode }> = ({
+  durationSec,
+  children,
+}) => {
+  const speed = Math.min(0.65, Math.max(0.22, durationSec * 0.06));
+  return <SpeedContext.Provider value={speed}>{children}</SpeedContext.Provider>;
+};
 
 const SkyDefs: React.FC<{ id: string }> = ({ id }) => (
   <defs>
@@ -24,7 +33,8 @@ const SkyDefs: React.FC<{ id: string }> = ({ id }) => (
 
 const Birds: React.FC<{ y: number }> = ({ y }) => {
   const frame = useCurrentFrame();
-  const x = ((frame * SPEED * 2) % 1300) - 150;
+  const speed = useSceneSpeed();
+  const x = ((frame * speed * 2) % 1300) - 150;
   return (
     <g transform={`translate(${x}, ${y})`}>
       <path d="M0,0 Q15,-12 30,0 Q15,-4 0,0" fill={DARK} opacity="0.55" />
@@ -42,16 +52,17 @@ const KenBurns: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 export const SeaScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const w1 = frame * SPEED * 1.4;
-  const w2 = frame * SPEED * 2.1;
-  const boatY = Math.sin(frame * SPEED * 0.12) * 10;
+  const speed = useSceneSpeed();
+  const w1 = frame * speed * 1.4;
+  const w2 = frame * speed * 2.1;
+  const boatY = Math.sin(frame * speed * 0.12) * 10;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
           <SkyDefs id="seaSky" />
           <rect width="1080" height="1920" fill="url(#seaSky)" />
-          <circle cx="760" cy={520 + Math.sin(frame * SPEED * 0.05) * 8} r="110" fill="#fff3c4" opacity="0.85" />
+          <circle cx="760" cy={520 + Math.sin(frame * speed * 0.05) * 8} r="110" fill="#fff3c4" opacity="0.85" />
           <circle cx="760" cy="520" r="175" fill={GOLD} opacity="0.25" />
           <Birds y={420} />
           <rect x="0" y="1080" width="1080" height="840" fill="#1b2a4d" />
@@ -76,9 +87,10 @@ export const SeaScene: React.FC = () => {
 
 export const PalaceScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const flag = Math.sin(frame * SPEED * 0.35) * 14;
-  const flag2 = Math.cos(frame * SPEED * 0.3) * 12;
-  const glow = 0.35 + Math.sin(frame * SPEED * 0.15) * 0.12;
+  const speed = useSceneSpeed();
+  const flag = Math.sin(frame * speed * 0.35) * 14;
+  const flag2 = Math.cos(frame * speed * 0.3) * 12;
+  const glow = 0.35 + Math.sin(frame * speed * 0.15) * 0.12;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -109,11 +121,12 @@ export const PalaceScene: React.FC = () => {
 
 export const HeroScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const speed = useSceneSpeed();
   const { fps } = useVideoConfig();
-  const cape = Math.sin(frame * SPEED * 0.22) * 20;
-  const flag = Math.sin(frame * SPEED * 0.3) * 16;
+  const cape = Math.sin(frame * speed * 0.22) * 20;
+  const flag = Math.sin(frame * speed * 0.3) * 16;
   const heroScale = interpolate(spring({ frame, fps, config: { damping: 16 } }), [0, 1], [0.9, 1]);
-  const spearSway = Math.sin(frame * SPEED * 0.18) * 3;
+  const spearSway = Math.sin(frame * speed * 0.18) * 3;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -142,8 +155,9 @@ export const HeroScene: React.FC = () => {
 
 export const MountainScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const fog1 = (frame * SPEED * 1.5) % 1400;
-  const fog2 = (frame * SPEED * 1.0) % 1400;
+  const speed = useSceneSpeed();
+  const fog1 = (frame * speed * 1.5) % 1400;
+  const fog2 = (frame * speed * 1.0) % 1400;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -166,6 +180,7 @@ export const MountainScene: React.FC = () => {
 
 export const VillageScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const speed = useSceneSpeed();
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -179,12 +194,12 @@ export const VillageScene: React.FC = () => {
             <g key={i}>
               <rect x={x - 75} y="1100" width="150" height="170" fill={DARK} />
               <polygon points={`${x - 95},1100 ${x},1010 ${x + 95},1100`} fill="#2c2045" />
-              <rect x={x - 20} y="1180" width="40" height="60" fill={GOLD} opacity={0.7 + Math.sin(frame * SPEED * 0.2 + i) * 0.2} />
+              <rect x={x - 20} y="1180" width="40" height="60" fill={GOLD} opacity={0.7 + Math.sin(frame * speed * 0.2 + i) * 0.2} />
               {[0, 1, 2].map((s) => (
                 <circle
                   key={s}
-                  cx={x + 40 + Math.sin(frame * SPEED * 0.1 + s) * 8}
-                  cy={970 - ((frame * SPEED * 1.8 + s * 40) % 200)}
+                  cx={x + 40 + Math.sin(frame * speed * 0.1 + s) * 8}
+                  cy={970 - ((frame * speed * 1.8 + s * 40) % 200)}
                   r={10 + s * 5}
                   fill={CREAM}
                   opacity={0.4 - s * 0.1}
@@ -200,9 +215,10 @@ export const VillageScene: React.FC = () => {
 
 export const ShipScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const rock = Math.sin(frame * SPEED * 0.14) * 8;
-  const wave = (frame * SPEED * 1.8) % 1080;
-  const cloud = (frame * SPEED * 0.8) % 1400;
+  const speed = useSceneSpeed();
+  const rock = Math.sin(frame * speed * 0.14) * 8;
+  const wave = (frame * speed * 1.8) % 1080;
+  const cloud = (frame * speed * 0.8) % 1400;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -237,9 +253,10 @@ export const ShipScene: React.FC = () => {
 
 export const BattleScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const clash = Math.sin(frame * SPEED * 0.5) * 14;
-  const soldierL = Math.sin(frame * SPEED * 0.3) * 6;
-  const soldierR = Math.cos(frame * SPEED * 0.35) * 6;
+  const speed = useSceneSpeed();
+  const clash = Math.sin(frame * speed * 0.5) * 14;
+  const soldierL = Math.sin(frame * speed * 0.3) * 6;
+  const soldierR = Math.cos(frame * speed * 0.35) * 6;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -273,9 +290,10 @@ export const BattleScene: React.FC = () => {
 
 export const DrinkScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const tilt = Math.sin(frame * SPEED * 0.2) * 5;
-  const steam = (frame * SPEED * 2) % 90;
-  const candle = 0.55 + Math.sin(frame * SPEED * 0.3) * 0.2;
+  const speed = useSceneSpeed();
+  const tilt = Math.sin(frame * speed * 0.2) * 5;
+  const steam = (frame * speed * 2) % 90;
+  const candle = 0.55 + Math.sin(frame * speed * 0.3) * 0.2;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -299,7 +317,7 @@ export const DrinkScene: React.FC = () => {
               opacity="0.7"
             />
           ))}
-          <circle cx="300" cy="1200" r={80 + Math.sin(frame * SPEED * 0.25) * 10} fill={GOLD} opacity={candle * 0.4} />
+          <circle cx="300" cy="1200" r={80 + Math.sin(frame * speed * 0.25) * 10} fill={GOLD} opacity={candle * 0.4} />
           <ellipse cx="300" cy="1190" rx="12" ry="26" fill="#fff" />
         </svg>
       </KenBurns>
@@ -309,7 +327,8 @@ export const DrinkScene: React.FC = () => {
 
 export const CouncilScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const glow = 0.45 + Math.sin(frame * SPEED * 0.2) * 0.15;
+  const speed = useSceneSpeed();
+  const glow = 0.45 + Math.sin(frame * speed * 0.2) * 0.15;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -319,13 +338,13 @@ export const CouncilScene: React.FC = () => {
           <ellipse cx="540" cy="1420" rx="430" ry="125" fill={DARK2} />
           <ellipse cx="540" cy="1390" rx="370" ry="95" fill={DARK} />
           {[300, 420, 540, 660, 780].map((x, i) => (
-            <g key={i} transform={`translate(0, ${Math.sin(frame * SPEED * 0.2 + i) * 4})`}>
+            <g key={i} transform={`translate(0, ${Math.sin(frame * speed * 0.2 + i) * 4})`}>
               <rect x={x - 36} y="1060" width="72" height="300" rx="20" fill={DARK} />
               <circle cx={x} cy="1010" r="42" fill={DARK} />
               <path d={`M${x - 42},1000 Q${x},955 ${x + 42},1000 Z`} fill={GOLD} />
             </g>
           ))}
-          <circle cx="540" cy="1230" r={150 + Math.sin(frame * SPEED * 0.2) * 14} fill="#ffe29a" opacity={glow * 0.5} />
+          <circle cx="540" cy="1230" r={150 + Math.sin(frame * speed * 0.2) * 14} fill="#ffe29a" opacity={glow * 0.5} />
           <ellipse cx="540" cy="1230" rx="18" ry="34" fill="#fff8d6" />
         </svg>
       </KenBurns>
@@ -335,8 +354,9 @@ export const CouncilScene: React.FC = () => {
 
 export const JourneyScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const walk = Math.sin(frame * SPEED * 0.25) * 12;
-  const bob = Math.abs(Math.sin(frame * SPEED * 0.25)) * 8;
+  const speed = useSceneSpeed();
+  const walk = Math.sin(frame * speed * 0.25) * 12;
+  const bob = Math.abs(Math.sin(frame * speed * 0.25)) * 8;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -365,7 +385,8 @@ export const JourneyScene: React.FC = () => {
 
 export const ThroneScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const shineX = ((frame * SPEED * 6) % 1400) - 200;
+  const speed = useSceneSpeed();
+  const shineX = ((frame * speed * 6) % 1400) - 200;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -391,8 +412,9 @@ export const ThroneScene: React.FC = () => {
 
 export const TempleScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const float = Math.sin(frame * SPEED * 0.15) * 8;
-  const shimmer = 0.8 + Math.sin(frame * SPEED * 0.3) * 0.15;
+  const speed = useSceneSpeed();
+  const float = Math.sin(frame * speed * 0.15) * 8;
+  const shimmer = 0.8 + Math.sin(frame * speed * 0.3) * 0.15;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -416,8 +438,9 @@ export const TempleScene: React.FC = () => {
 
 export const MarketScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const sway = Math.sin(frame * SPEED * 0.35) * 10;
-  const walk = (frame * SPEED * 6) % 1600;
+  const speed = useSceneSpeed();
+  const sway = Math.sin(frame * speed * 0.35) * 10;
+  const walk = (frame * speed * 6) % 1600;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -453,9 +476,10 @@ export const MarketScene: React.FC = () => {
 
 export const StormScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const speed = useSceneSpeed();
   const flash = frame % 38 < 4 ? 0.9 : 0.12;
-  const cloud1 = (frame * SPEED * 1.6) % 1500;
-  const cloud2 = (frame * SPEED * 1.1) % 1500;
+  const cloud1 = (frame * speed * 1.6) % 1500;
+  const cloud2 = (frame * speed * 1.1) % 1500;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -467,7 +491,7 @@ export const StormScene: React.FC = () => {
           <polyline points="520,520 470,760 550,800 500,1040" stroke="#fff6a1" strokeWidth="10" fill="none" opacity={flash} />
           {Array.from({ length: 50 }).map((_, i) => {
             const x = (i * 71) % 1080;
-            const y = (i * 53 + frame * SPEED * 30) % 1920;
+            const y = (i * 53 + frame * speed * 30) % 1920;
             return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + 36} stroke="#e3efff" strokeWidth="2.5" opacity="0.4" />;
           })}
           <rect x="0" y="1620" width="1080" height="300" fill={DARK} />
@@ -479,8 +503,9 @@ export const StormScene: React.FC = () => {
 
 export const FuneralScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const smoke = (frame * SPEED * 1.5) % 160;
-  const fire = 0.65 + Math.sin(frame * SPEED * 0.35) * 0.2;
+  const speed = useSceneSpeed();
+  const smoke = (frame * speed * 1.5) % 160;
+  const fire = 0.65 + Math.sin(frame * speed * 0.35) * 0.2;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -492,11 +517,11 @@ export const FuneralScene: React.FC = () => {
           {[0, 1, 2, 3].map((i) => (
             <rect key={i} x={400 + i * 80} y={1260} width="44" height="150" fill={DARK} transform={`rotate(${i % 2 === 0 ? -12 : 12}, ${422 + i * 80}, 1320)`} />
           ))}
-          <path d={`M470,1280 Q540,${1100 - Math.sin(frame * SPEED * 0.4) * 20} 610,1280 Z`} fill="#ffb703" opacity={fire} />
+          <path d={`M470,1280 Q540,${1100 - Math.sin(frame * speed * 0.4) * 20} 610,1280 Z`} fill="#ffb703" opacity={fire} />
           {[0, 1, 2, 3].map((i) => (
             <circle
               key={i}
-              cx={540 + Math.sin(frame * SPEED * 0.12 + i) * 32}
+              cx={540 + Math.sin(frame * speed * 0.12 + i) * 32}
               cy={1060 - ((smoke + i * 45) % 420)}
               r={42 + i * 10}
               fill={CREAM}
@@ -514,8 +539,9 @@ export const FuneralScene: React.FC = () => {
 
 export const CoronationScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const crownY = Math.sin(frame * SPEED * 0.18) * 14;
-  const ray = Math.sin(frame * SPEED * 0.2) * 24;
+  const speed = useSceneSpeed();
+  const crownY = Math.sin(frame * speed * 0.18) * 14;
+  const ray = Math.sin(frame * speed * 0.2) * 24;
   return (
     <AbsoluteFill>
       <KenBurns>
@@ -529,7 +555,7 @@ export const CoronationScene: React.FC = () => {
           {Array.from({ length: 12 }).map((_, i) => {
             const a = (i / 12) * Math.PI * 2;
             const r1 = 140;
-            const r2 = 270 + Math.sin(frame * SPEED * 0.18 + i) * 20 + ray * 0.2;
+            const r2 = 270 + Math.sin(frame * speed * 0.18 + i) * 20 + ray * 0.2;
             return <line key={i} x1={540 + Math.cos(a) * r1} y1={1150 + Math.sin(a) * r1} x2={540 + Math.cos(a) * r2} y2={1150 + Math.sin(a) * r2} stroke={GOLD} strokeWidth="5" opacity="0.65" />;
           })}
           <g transform={`translate(0,${crownY})`}>
@@ -543,17 +569,18 @@ export const CoronationScene: React.FC = () => {
 
 export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
   const frame = useCurrentFrame();
+  const speed = useSceneSpeed();
   const zoomBase = coord.zoom ?? 2.2;
-  const zoom = zoomBase + Math.sin(frame * SPEED * 0.05) * 0.05;
-  const pulse = 1 + Math.sin(frame * SPEED * 0.25) * 0.25;
+  const zoom = zoomBase + Math.sin(frame * speed * 0.05) * 0.05;
+  const pulse = 1 + Math.sin(frame * speed * 0.25) * 0.25;
   const MAP_W = 2160;
   const MAP_H = 1080;
   const W = 1080;
   const H = 1920;
   const x = ((coord.lon + 180) / 360) * MAP_W;
   const y = ((90 - coord.lat) / 180) * MAP_H;
-  const waveX = W / 2 - x * zoom + Math.sin(frame * SPEED * 0.08) * 10;
-  const waveY = H / 2 - y * zoom + Math.cos(frame * SPEED * 0.07) * 8;
+  const waveX = W / 2 - x * zoom + Math.sin(frame * speed * 0.08) * 10;
+  const waveY = H / 2 - y * zoom + Math.cos(frame * speed * 0.07) * 8;
 
   return (
     <AbsoluteFill style={{ background: "#d9c291", overflow: "hidden" }}>
