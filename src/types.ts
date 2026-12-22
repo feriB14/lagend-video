@@ -21,7 +21,11 @@ export type SceneType =
   | "king"
   | "stones"
   | "rooster"
-  | "fire";
+  | "fire"
+  | "catfishPond"
+  | "lamonganGate"
+  | "oathScroll"
+;
 
 export type MapPoint = {
   lat: number;

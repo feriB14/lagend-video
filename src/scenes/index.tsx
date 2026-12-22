@@ -25,6 +25,9 @@ import { StonesScene } from "./StonesScene";
 import { RoosterScene } from "./RoosterScene";
 import { FireScene } from "./FireScene";
 import { MapScene } from "./MapScene";
+import { CatfishPondScene } from "./CatfishPondScene";
+import { LamonganGateScene } from "./LamonganGateScene";
+import { OathScrollScene } from "./OathScrollScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -50,6 +53,9 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   stones: StonesScene,
   rooster: RoosterScene,
   fire: FireScene,
+  catfishPond: CatfishPondScene,
+  lamonganGate: LamonganGateScene,
+  oathScroll: OathScrollScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };
