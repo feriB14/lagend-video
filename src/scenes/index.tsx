@@ -2,28 +2,33 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate, spring, useVideoConfig } from "remotion";
 import { SceneData, MapCoord } from "../types";
 
-const DARK = "#1a122b";
-const DARK2 = "#241938";
+const DARK = "#140f24";
+const DARK2 = "#1d1633";
 const GOLD = "#ffd166";
 const CREAM = "#fff6e5";
+const SKY_TOP = "#c9a7c7";
+const SKY_MID = "#8a78ad";
+const SKY_BOT = "#33305a";
 
-const SkyDefs: React.FC<{ id: string; from: string; mid: string; to: string }> = ({ id, from, mid, to }) => (
+const SPEED = 0.35;
+
+const SkyDefs: React.FC<{ id: string }> = ({ id }) => (
   <defs>
     <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stopColor={from} />
-      <stop offset="50%" stopColor={mid} />
-      <stop offset="100%" stopColor={to} />
+      <stop offset="0%" stopColor={SKY_TOP} />
+      <stop offset="50%" stopColor={SKY_MID} />
+      <stop offset="100%" stopColor={SKY_BOT} />
     </linearGradient>
   </defs>
 );
 
 const Birds: React.FC<{ y: number }> = ({ y }) => {
   const frame = useCurrentFrame();
-  const x = (frame * 4) % 1300 - 150;
+  const x = ((frame * SPEED * 2) % 1300) - 150;
   return (
     <g transform={`translate(${x}, ${y})`}>
-      <path d="M0,0 Q15,-12 30,0 Q15,-4 0,0" fill={DARK} opacity="0.7" />
-      <path d="M20,10 Q32,0 44,10 Q32,6 20,10" fill={DARK} opacity="0.55" />
+      <path d="M0,0 Q15,-12 30,0 Q15,-4 0,0" fill={DARK} opacity="0.55" />
+      <path d="M20,10 Q32,0 44,10 Q32,6 20,10" fill={DARK} opacity="0.45" />
     </g>
   );
 };
@@ -31,32 +36,30 @@ const Birds: React.FC<{ y: number }> = ({ y }) => {
 const KenBurns: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const scale = interpolate(frame, [0, fps * 8], [1.06, 1.16], { extrapolateRight: "clamp" });
-  return (
-    <AbsoluteFill style={{ transform: `scale(${scale})` }}>{children}</AbsoluteFill>
-  );
+  const scale = interpolate(frame, [0, fps * 14], [1.04, 1.12], { extrapolateRight: "clamp" });
+  return <AbsoluteFill style={{ transform: `scale(${scale})` }}>{children}</AbsoluteFill>;
 };
 
 export const SeaScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const w1 = frame * 1.4;
-  const w2 = frame * 2.1;
-  const boatY = Math.sin(frame * 0.12) * 12;
+  const w1 = frame * SPEED * 1.4;
+  const w2 = frame * SPEED * 2.1;
+  const boatY = Math.sin(frame * SPEED * 0.12) * 10;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="seaSky" from="#ffdf9e" mid="#e88d67" to="#3c4c7c" />
+          <SkyDefs id="seaSky" />
           <rect width="1080" height="1920" fill="url(#seaSky)" />
-          <circle cx="760" cy={520 + Math.sin(frame * 0.05) * 10} r="110" fill="#fff3c4" />
-          <circle cx="760" cy="520" r="175" fill={GOLD} opacity="0.35" />
+          <circle cx="760" cy={520 + Math.sin(frame * SPEED * 0.05) * 8} r="110" fill="#fff3c4" opacity="0.85" />
+          <circle cx="760" cy="520" r="175" fill={GOLD} opacity="0.25" />
           <Birds y={420} />
-          <rect x="0" y="1080" width="1080" height="840" fill="#21355c" />
+          <rect x="0" y="1080" width="1080" height="840" fill="#1b2a4d" />
           {[0, 1, 2, 3].map((i) => (
             <path
               key={i}
               d={`M-200,${1120 + i * 90} Q240,${1060 + i * 90} 540,${1120 + i * 90} T1280,${1120 + i * 90} L1280,1920 L-200,1920 Z`}
-              fill={i === 0 ? "#1d3159" : i === 1 ? "#16284a" : i === 2 ? "#101d38" : "#0b1528"}
+              fill={i === 0 ? "#182746" : i === 1 ? "#13203a" : i === 2 ? "#0e182e" : "#0a1223"}
               transform={`translate(${i % 2 === 0 ? w1 % 400 : -(w2 % 400)},0)`}
             />
           ))}
@@ -73,16 +76,16 @@ export const SeaScene: React.FC = () => {
 
 export const PalaceScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const flag = Math.sin(frame * 0.35) * 18;
-  const flag2 = Math.cos(frame * 0.3) * 14;
-  const lightGlow = 0.45 + Math.sin(frame * 0.15) * 0.15;
+  const flag = Math.sin(frame * SPEED * 0.35) * 14;
+  const flag2 = Math.cos(frame * SPEED * 0.3) * 12;
+  const glow = 0.35 + Math.sin(frame * SPEED * 0.15) * 0.12;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="palSky" from="#ffe7b3" mid="#f29e63" to="#4b3f72" />
+          <SkyDefs id="palSky" />
           <rect width="1080" height="1920" fill="url(#palSky)" />
-          <circle cx="300" cy="460" r="95" fill="#fff6d6" />
+          <circle cx="300" cy="460" r="95" fill="#fff6d6" opacity="0.85" />
           <Birds y={300} />
           <rect x="0" y="1540" width="1080" height="380" fill={DARK2} />
           <rect x="140" y="1120" width="800" height="420" fill={DARK} />
@@ -91,16 +94,13 @@ export const PalaceScene: React.FC = () => {
               <rect x={x - 45} y="880" width="90" height="240" fill={DARK} />
               <polygon points={`${x - 65},880 ${x},770 ${x + 65},880`} fill={DARK} />
               <line x1={x} y1="770" x2={x} y2="710" stroke={GOLD} strokeWidth="4" />
-              <path
-                d={`M${x},710 Q${x + 25 + (i === 0 ? flag : flag2)},695 ${x + 58 + (i === 0 ? flag : flag2)},705 L${x},725 Z`}
-                fill={GOLD}
-              />
+              <path d={`M${x},710 Q${x + 25 + (i === 0 ? flag : flag2)},695 ${x + 58 + (i === 0 ? flag : flag2)},705 L${x},725 Z`} fill={GOLD} />
             </g>
           ))}
           <path d="M420,1120 Q540,920 660,1120 Z" fill={DARK} />
           <circle cx="540" cy="940" r="18" fill={GOLD} />
           <path d="M480,1540 L480,1380 Q540,1310 600,1380 L600,1540 Z" fill="#3a2a55" />
-          <circle cx="540" cy="1440" r="140" fill="#ffe29a" opacity={lightGlow} />
+          <circle cx="540" cy="1440" r="140" fill="#ffe29a" opacity={glow} />
         </svg>
       </KenBurns>
     </AbsoluteFill>
@@ -110,17 +110,17 @@ export const PalaceScene: React.FC = () => {
 export const HeroScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const cape = Math.sin(frame * 0.22) * 26;
-  const flag = Math.sin(frame * 0.3) * 22;
-  const heroScale = interpolate(spring({ frame, fps, config: { damping: 16 } }), [0, 1], [0.85, 1]);
-  const spearSway = Math.sin(frame * 0.18) * 3;
+  const cape = Math.sin(frame * SPEED * 0.22) * 20;
+  const flag = Math.sin(frame * SPEED * 0.3) * 16;
+  const heroScale = interpolate(spring({ frame, fps, config: { damping: 16 } }), [0, 1], [0.9, 1]);
+  const spearSway = Math.sin(frame * SPEED * 0.18) * 3;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="heroSky" from="#fff0c2" mid="#f08a5d" to="#533e7d" />
+          <SkyDefs id="heroSky" />
           <rect width="1080" height="1920" fill="url(#heroSky)" />
-          <circle cx="540" cy="980" r="230" fill="#ffe29a" opacity="0.55" />
+          <circle cx="540" cy="980" r="230" fill="#ffe29a" opacity="0.35" />
           <Birds y={360} />
           <path d="M0,1320 Q540,1240 1080,1320 L1080,1920 L0,1920 Z" fill={DARK2} />
           <g transform={`translate(540, 1320) scale(${heroScale}) translate(-540, -1320)`}>
@@ -142,22 +142,22 @@ export const HeroScene: React.FC = () => {
 
 export const MountainScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const fog1 = (frame * 1.5) % 1400;
-  const fog2 = (frame * 1.0) % 1400;
+  const fog1 = (frame * SPEED * 1.5) % 1400;
+  const fog2 = (frame * SPEED * 1.0) % 1400;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="mtnSky" from="#d8ecff" mid="#f6c28b" to="#4d4370" />
+          <SkyDefs id="mtnSky" />
           <rect width="1080" height="1920" fill="url(#mtnSky)" />
-          <circle cx="780" cy="480" r="95" fill="#fff7d6" />
+          <circle cx="780" cy="480" r="95" fill="#fff7d6" opacity="0.85" />
           <Birds y={320} />
           <polygon points="0,1320 340,820 660,1320" fill="#3b315c" />
           <polygon points="420,1320 780,760 1080,1320" fill="#2b2447" />
           <polygon points="-60,1540 500,960 1060,1540" fill={DARK} />
-          <polygon points="455,1020 500,960 545,1020 500,1045" fill={CREAM} opacity="0.9" />
-          <ellipse cx={fog1 - 200} cy="1400" rx="460" ry="60" fill={CREAM} opacity="0.4" />
-          <ellipse cx={1200 - fog2} cy="1500" rx="420" ry="55" fill={CREAM} opacity="0.32" />
+          <polygon points="455,1020 500,960 545,1020 500,1045" fill={CREAM} opacity="0.85" />
+          <ellipse cx={fog1 - 200} cy="1400" rx="460" ry="60" fill={CREAM} opacity="0.28" />
+          <ellipse cx={1200 - fog2} cy="1500" rx="420" ry="55" fill={CREAM} opacity="0.22" />
         </svg>
       </KenBurns>
     </AbsoluteFill>
@@ -170,24 +170,24 @@ export const VillageScene: React.FC = () => {
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="vilSky" from="#ffe4b5" mid="#e88b6a" to="#463b6e" />
+          <SkyDefs id="vilSky" />
           <rect width="1080" height="1920" fill="url(#vilSky)" />
-          <circle cx="220" cy="420" r="90" fill="#fff6d1" />
+          <circle cx="220" cy="420" r="90" fill="#fff6d1" opacity="0.85" />
           <Birds y={280} />
           <path d="M0,1260 Q540,1180 1080,1260 L1080,1920 L0,1920 Z" fill={DARK2} />
           {[160, 420, 680, 900].map((x, i) => (
             <g key={i}>
               <rect x={x - 75} y="1100" width="150" height="170" fill={DARK} />
               <polygon points={`${x - 95},1100 ${x},1010 ${x + 95},1100`} fill="#2c2045" />
-              <rect x={x - 20} y="1180" width="40" height="60" fill={GOLD} opacity={0.7 + Math.sin(frame * 0.2 + i) * 0.25} />
+              <rect x={x - 20} y="1180" width="40" height="60" fill={GOLD} opacity={0.7 + Math.sin(frame * SPEED * 0.2 + i) * 0.2} />
               {[0, 1, 2].map((s) => (
                 <circle
                   key={s}
-                  cx={x + 40 + Math.sin(frame * 0.1 + s) * 10}
-                  cy={970 - ((frame * 1.8 + s * 40) % 200)}
+                  cx={x + 40 + Math.sin(frame * SPEED * 0.1 + s) * 8}
+                  cy={970 - ((frame * SPEED * 1.8 + s * 40) % 200)}
                   r={10 + s * 5}
                   fill={CREAM}
-                  opacity={0.55 - s * 0.12}
+                  opacity={0.4 - s * 0.1}
                 />
               ))}
             </g>
@@ -200,20 +200,20 @@ export const VillageScene: React.FC = () => {
 
 export const ShipScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const rock = Math.sin(frame * 0.14) * 9;
-  const wave = (frame * 1.8) % 1080;
-  const cloud = (frame * 0.8) % 1400;
+  const rock = Math.sin(frame * SPEED * 0.14) * 8;
+  const wave = (frame * SPEED * 1.8) % 1080;
+  const cloud = (frame * SPEED * 0.8) % 1400;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="shipSky" from="#ffe8b8" mid="#f08a5d" to="#334b75" />
+          <SkyDefs id="shipSky" />
           <rect width="1080" height="1920" fill="url(#shipSky)" />
-          <circle cx="820" cy="460" r="95" fill="#fff6d6" />
+          <circle cx="820" cy="460" r="95" fill="#fff6d6" opacity="0.85" />
           {[0, 1].map((i) => (
-            <ellipse key={i} cx={(cloud + i * 520) % 1500 - 100} cy={360 + i * 70} rx="190" ry="46" fill={CREAM} opacity="0.55" />
+            <ellipse key={i} cx={(cloud + i * 520) % 1500 - 100} cy={360 + i * 70} rx="190" ry="46" fill={CREAM} opacity="0.4" />
           ))}
-          <rect x="0" y="1160" width="1080" height="760" fill="#1f3966" />
+          <rect x="0" y="1160" width="1080" height="760" fill="#1a2b52" />
           <g transform={`translate(540, 1140) rotate(${rock}) translate(-540, -1140)`}>
             <path d="M340,1140 Q540,1290 740,1140 L690,1070 L390,1070 Z" fill={DARK} />
             <line x1="540" y1="1070" x2="540" y2="760" stroke={GOLD} strokeWidth="6" />
@@ -225,7 +225,7 @@ export const ShipScene: React.FC = () => {
             <path
               key={i}
               d={`M-200,${1220 + i * 80} Q270,${1160 + i * 80} 540,${1220 + i * 80} T1280,${1220 + i * 80} L1280,1920 L-200,1920 Z`}
-              fill={i === 0 ? "#193059" : i === 1 ? "#122343" : "#0c1930"}
+              fill={i === 0 ? "#16284a" : i === 1 ? "#101e38" : "#0a1427"}
               transform={`translate(${i % 2 === 0 ? wave : -wave},0)`}
             />
           ))}
@@ -237,16 +237,16 @@ export const ShipScene: React.FC = () => {
 
 export const BattleScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const clash = Math.sin(frame * 0.5) * 20;
-  const soldierL = Math.sin(frame * 0.3) * 8;
-  const soldierR = Math.cos(frame * 0.35) * 8;
+  const clash = Math.sin(frame * SPEED * 0.5) * 14;
+  const soldierL = Math.sin(frame * SPEED * 0.3) * 6;
+  const soldierR = Math.cos(frame * SPEED * 0.35) * 6;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="batSky" from="#ffd6a5" mid="#e56b6f" to="#4a2c5a" />
+          <SkyDefs id="batSky" />
           <rect width="1080" height="1920" fill="url(#batSky)" />
-          <circle cx="540" cy="520" r="180" fill="#fff1bf" opacity="0.65" />
+          <circle cx="540" cy="520" r="180" fill="#fff1bf" opacity="0.4" />
           <path d="M0,1380 Q540,1300 1080,1380 L1080,1920 L0,1920 Z" fill={DARK2} />
           <g transform={`translate(${soldierL},0)`}>
             <rect x="300" y="1020" width="90" height="330" fill={DARK} />
@@ -261,8 +261,8 @@ export const BattleScene: React.FC = () => {
           <g transform={`translate(${540 + clash}, 810)`}>
             {Array.from({ length: 12 }).map((_, i) => {
               const a = (i / 12) * Math.PI * 2;
-              const r = 40 + (frame % 30) * 3;
-              return <line key={i} x1={0} y1={0} x2={Math.cos(a) * r} y2={Math.sin(a) * r} stroke="#fff1b8" strokeWidth="5" opacity={1 - (frame % 30) / 40} />;
+              const r = 36 + (frame % 30) * 2;
+              return <line key={i} x1={0} y1={0} x2={Math.cos(a) * r} y2={Math.sin(a) * r} stroke="#fff1b8" strokeWidth="4" opacity={0.8 - (frame % 30) / 40} />;
             })}
           </g>
         </svg>
@@ -273,14 +273,14 @@ export const BattleScene: React.FC = () => {
 
 export const DrinkScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const tilt = Math.sin(frame * 0.2) * 8;
-  const steam = (frame * 2) % 90;
-  const candle = 0.6 + Math.sin(frame * 0.3) * 0.3;
+  const tilt = Math.sin(frame * SPEED * 0.2) * 5;
+  const steam = (frame * SPEED * 2) % 90;
+  const candle = 0.55 + Math.sin(frame * SPEED * 0.3) * 0.2;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="drkSky" from="#fff0cc" mid="#e8a87c" to="#5c4d7d" />
+          <SkyDefs id="drkSky" />
           <rect width="1080" height="1920" fill="url(#drkSky)" />
           <rect x="180" y="1300" width="720" height="45" fill={DARK} />
           <rect x="240" y="1345" width="45" height="300" fill={DARK} />
@@ -296,10 +296,10 @@ export const DrinkScene: React.FC = () => {
               stroke={CREAM}
               strokeWidth="5"
               fill="none"
-              opacity="0.85"
+              opacity="0.7"
             />
           ))}
-          <circle cx="300" cy="1200" r={80 + Math.sin(frame * 0.25) * 15} fill={GOLD} opacity={candle * 0.5} />
+          <circle cx="300" cy="1200" r={80 + Math.sin(frame * SPEED * 0.25) * 10} fill={GOLD} opacity={candle * 0.4} />
           <ellipse cx="300" cy="1190" rx="12" ry="26" fill="#fff" />
         </svg>
       </KenBurns>
@@ -309,23 +309,23 @@ export const DrinkScene: React.FC = () => {
 
 export const CouncilScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const glow = 0.5 + Math.sin(frame * 0.2) * 0.2;
+  const glow = 0.45 + Math.sin(frame * SPEED * 0.2) * 0.15;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="cncSky" from="#ffe9c7" mid="#d99b66" to="#4e3d6e" />
+          <SkyDefs id="cncSky" />
           <rect width="1080" height="1920" fill="url(#cncSky)" />
           <ellipse cx="540" cy="1420" rx="430" ry="125" fill={DARK2} />
           <ellipse cx="540" cy="1390" rx="370" ry="95" fill={DARK} />
           {[300, 420, 540, 660, 780].map((x, i) => (
-            <g key={i} transform={`translate(0, ${Math.sin(frame * 0.2 + i) * 6})`}>
+            <g key={i} transform={`translate(0, ${Math.sin(frame * SPEED * 0.2 + i) * 4})`}>
               <rect x={x - 36} y="1060" width="72" height="300" rx="20" fill={DARK} />
               <circle cx={x} cy="1010" r="42" fill={DARK} />
               <path d={`M${x - 42},1000 Q${x},955 ${x + 42},1000 Z`} fill={GOLD} />
             </g>
           ))}
-          <circle cx="540" cy="1230" r={150 + Math.sin(frame * 0.2) * 20} fill="#ffe29a" opacity={glow * 0.6} />
+          <circle cx="540" cy="1230" r={150 + Math.sin(frame * SPEED * 0.2) * 14} fill="#ffe29a" opacity={glow * 0.5} />
           <ellipse cx="540" cy="1230" rx="18" ry="34" fill="#fff8d6" />
         </svg>
       </KenBurns>
@@ -335,17 +335,17 @@ export const CouncilScene: React.FC = () => {
 
 export const JourneyScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const walk = Math.sin(frame * 0.25) * 18;
-  const bob = Math.abs(Math.sin(frame * 0.25)) * 12;
+  const walk = Math.sin(frame * SPEED * 0.25) * 12;
+  const bob = Math.abs(Math.sin(frame * SPEED * 0.25)) * 8;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="jrnSky" from="#fff2cc" mid="#f29e63" to="#473d73" />
+          <SkyDefs id="jrnSky" />
           <rect width="1080" height="1920" fill="url(#jrnSky)" />
-          <circle cx="820" cy="860" r="110" fill="#fff6d6" />
+          <circle cx="820" cy="860" r="110" fill="#fff6d6" opacity="0.85" />
           <Birds y={340} />
-          <path d="M120,1920 Q400,1600 540,1360 Q700,1120 900,960" stroke={CREAM} strokeWidth="55" fill="none" opacity="0.55" />
+          <path d="M120,1920 Q400,1600 540,1360 Q700,1120 900,960" stroke={CREAM} strokeWidth="55" fill="none" opacity="0.4" />
           {[0, 1, 2].map((i) => {
             const x = 360 + i * 120 + walk * (i === 1 ? -1 : 1);
             const y = 1280 - i * 65 - bob;
@@ -365,12 +365,12 @@ export const JourneyScene: React.FC = () => {
 
 export const ThroneScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const shineX = (frame * 6) % 1400 - 200;
+  const shineX = ((frame * SPEED * 6) % 1400) - 200;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="thrSky" from="#ffebb3" mid="#d98a6c" to="#49356b" />
+          <SkyDefs id="thrSky" />
           <rect width="1080" height="1920" fill="url(#thrSky)" />
           {[160, 920].map((x, i) => (
             <rect key={i} x={x - 32} y="280" width="64" height="1320" fill={DARK2} />
@@ -382,7 +382,7 @@ export const ThroneScene: React.FC = () => {
           <circle cx="540" cy="920" r="45" fill={DARK2} />
           <path d="M495,900 Q540,850 585,900 Z" fill={GOLD} />
           <polygon points="280,1920 800,1920 670,1420 410,1420" fill="#c94f4f" opacity="0.75" />
-          <rect x={shineX} y="700" width="60" height="800" fill={CREAM} opacity="0.12" />
+          <rect x={shineX} y="700" width="60" height="800" fill={CREAM} opacity="0.1" />
         </svg>
       </KenBurns>
     </AbsoluteFill>
@@ -391,13 +391,13 @@ export const ThroneScene: React.FC = () => {
 
 export const TempleScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const float = Math.sin(frame * 0.15) * 10;
-  const shimmer = 0.8 + Math.sin(frame * 0.3) * 0.2;
+  const float = Math.sin(frame * SPEED * 0.15) * 8;
+  const shimmer = 0.8 + Math.sin(frame * SPEED * 0.3) * 0.15;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="tmpSky" from="#ffe8ba" mid="#e08e6d" to="#463c70" />
+          <SkyDefs id="tmpSky" />
           <rect width="1080" height="1920" fill="url(#tmpSky)" />
           <Birds y={300} />
           {[0, 1, 2, 3, 4].map((i) => {
@@ -416,19 +416,19 @@ export const TempleScene: React.FC = () => {
 
 export const MarketScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const sway = Math.sin(frame * 0.35) * 12;
-  const walk = (frame * 6) % 1600;
+  const sway = Math.sin(frame * SPEED * 0.35) * 10;
+  const walk = (frame * SPEED * 6) % 1600;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="mktSky" from="#fff2cc" mid="#f4a261" to="#4b3f72" />
+          <SkyDefs id="mktSky" />
           <rect width="1080" height="1920" fill="url(#mktSky)" />
           <rect x="0" y="1460" width="1080" height="460" fill={DARK2} />
           {[140, 400, 660, 920].map((x, i) => (
             <g key={i}>
               <rect x={x - 95} y="1080" width="190" height="90" fill={DARK} />
-              <path d={`M${x - 115},1080 L${x + 115},1080 L${x + 95 + sway},990 L${x - 95 + sway},990 Z`} fill={i % 2 === 0 ? "#d94f4f" : "#3a7ca5"} />
+              <path d={`M${x - 115},1080 L${x + 115},1080 L${x + 95 + sway},990 L${x - 95 + sway},990 Z`} fill={i % 2 === 0 ? "#c94f4f" : "#3a7ca5"} />
               <rect x={x - 85} y="1170" width="32" height="320" fill={DARK} />
               <rect x={x + 53} y="1170" width="32" height="320" fill={DARK} />
               {[0, 1, 2].map((j) => (
@@ -453,22 +453,22 @@ export const MarketScene: React.FC = () => {
 
 export const StormScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const flash = frame % 38 < 4 ? 0.95 : 0.15;
-  const cloud1 = (frame * 1.6) % 1500;
-  const cloud2 = (frame * 1.1) % 1500;
+  const flash = frame % 38 < 4 ? 0.9 : 0.12;
+  const cloud1 = (frame * SPEED * 1.6) % 1500;
+  const cloud2 = (frame * SPEED * 1.1) % 1500;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="stmSky" from="#9fb8d9" mid="#5e6f9e" to="#2a3055" />
+          <SkyDefs id="stmSky" />
           <rect width="1080" height="1920" fill="url(#stmSky)" />
           <ellipse cx={(cloud1) % 1600 - 200} cy="300" rx="450" ry="170" fill="#3a456e" opacity="0.9" />
           <ellipse cx={(cloud2) % 1600 - 200} cy="480" rx="420" ry="150" fill="#313c64" opacity="0.85" />
           <polyline points="520,520 470,760 550,800 500,1040" stroke="#fff6a1" strokeWidth="10" fill="none" opacity={flash} />
           {Array.from({ length: 50 }).map((_, i) => {
             const x = (i * 71) % 1080;
-            const y = (i * 53 + frame * 30) % 1920;
-            return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + 36} stroke="#e3efff" strokeWidth="2.5" opacity="0.55" />;
+            const y = (i * 53 + frame * SPEED * 30) % 1920;
+            return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + 36} stroke="#e3efff" strokeWidth="2.5" opacity="0.4" />;
           })}
           <rect x="0" y="1620" width="1080" height="300" fill={DARK} />
         </svg>
@@ -479,28 +479,28 @@ export const StormScene: React.FC = () => {
 
 export const FuneralScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const smoke = (frame * 1.5) % 160;
-  const fire = 0.75 + Math.sin(frame * 0.35) * 0.25;
+  const smoke = (frame * SPEED * 1.5) % 160;
+  const fire = 0.65 + Math.sin(frame * SPEED * 0.35) * 0.2;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="fnrSky" from="#e6d4ff" mid="#b589b8" to="#3d315e" />
+          <SkyDefs id="fnrSky" />
           <rect width="1080" height="1920" fill="url(#fnrSky)" />
-          <circle cx="540" cy="380" r="115" fill="#fff8e7" opacity="0.9" />
+          <circle cx="540" cy="380" r="115" fill="#fff8e7" opacity="0.8" />
           <rect x="0" y="1400" width="1080" height="520" fill={DARK2} />
           {[0, 1, 2, 3].map((i) => (
             <rect key={i} x={400 + i * 80} y={1260} width="44" height="150" fill={DARK} transform={`rotate(${i % 2 === 0 ? -12 : 12}, ${422 + i * 80}, 1320)`} />
           ))}
-          <path d={`M470,1280 Q540,${1100 - Math.sin(frame * 0.4) * 30} 610,1280 Z`} fill="#ffb703" opacity={fire} />
+          <path d={`M470,1280 Q540,${1100 - Math.sin(frame * SPEED * 0.4) * 20} 610,1280 Z`} fill="#ffb703" opacity={fire} />
           {[0, 1, 2, 3].map((i) => (
             <circle
               key={i}
-              cx={540 + Math.sin(frame * 0.12 + i) * 40}
+              cx={540 + Math.sin(frame * SPEED * 0.12 + i) * 32}
               cy={1060 - ((smoke + i * 45) % 420)}
               r={42 + i * 10}
               fill={CREAM}
-              opacity={0.55 - i * 0.1}
+              opacity={0.4 - i * 0.07}
             />
           ))}
           {[120, 960].map((x, i) => (
@@ -514,13 +514,13 @@ export const FuneralScene: React.FC = () => {
 
 export const CoronationScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const crownY = Math.sin(frame * 0.18) * 22;
-  const ray = Math.sin(frame * 0.2) * 40;
+  const crownY = Math.sin(frame * SPEED * 0.18) * 14;
+  const ray = Math.sin(frame * SPEED * 0.2) * 24;
   return (
     <AbsoluteFill>
       <KenBurns>
         <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          <SkyDefs id="corSky" from="#fff2b8" mid="#f2a65a" to="#5b3e6f" />
+          <SkyDefs id="corSky" />
           <rect width="1080" height="1920" fill="url(#corSky)" />
           <rect x="220" y="1500" width="640" height="45" fill={DARK} />
           <rect x="290" y="1545" width="500" height="320" fill={DARK2} />
@@ -529,8 +529,8 @@ export const CoronationScene: React.FC = () => {
           {Array.from({ length: 12 }).map((_, i) => {
             const a = (i / 12) * Math.PI * 2;
             const r1 = 140;
-            const r2 = 280 + Math.sin(frame * 0.18 + i) * 30 + ray * 0.2;
-            return <line key={i} x1={540 + Math.cos(a) * r1} y1={1150 + Math.sin(a) * r1} x2={540 + Math.cos(a) * r2} y2={1150 + Math.sin(a) * r2} stroke={GOLD} strokeWidth="5" opacity="0.75" />;
+            const r2 = 270 + Math.sin(frame * SPEED * 0.18 + i) * 20 + ray * 0.2;
+            return <line key={i} x1={540 + Math.cos(a) * r1} y1={1150 + Math.sin(a) * r1} x2={540 + Math.cos(a) * r2} y2={1150 + Math.sin(a) * r2} stroke={GOLD} strokeWidth="5" opacity="0.65" />;
           })}
           <g transform={`translate(0,${crownY})`}>
             <path d="M490,1110 L515,1055 L540,1080 L565,1055 L590,1110 Z" fill={GOLD} stroke="#fff" strokeWidth="3" />
@@ -544,19 +544,19 @@ export const CoronationScene: React.FC = () => {
 export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
   const frame = useCurrentFrame();
   const zoomBase = coord.zoom ?? 2.2;
-  const zoom = zoomBase + Math.sin(frame * 0.05) * 0.08;
-  const pulse = 1 + Math.sin(frame * 0.25) * 0.35;
+  const zoom = zoomBase + Math.sin(frame * SPEED * 0.05) * 0.05;
+  const pulse = 1 + Math.sin(frame * SPEED * 0.25) * 0.25;
   const MAP_W = 2160;
   const MAP_H = 1080;
   const W = 1080;
   const H = 1920;
   const x = ((coord.lon + 180) / 360) * MAP_W;
   const y = ((90 - coord.lat) / 180) * MAP_H;
-  const waveX = W / 2 - x * zoom + Math.sin(frame * 0.08) * 14;
-  const waveY = H / 2 - y * zoom + Math.cos(frame * 0.07) * 10;
+  const waveX = W / 2 - x * zoom + Math.sin(frame * SPEED * 0.08) * 10;
+  const waveY = H / 2 - y * zoom + Math.cos(frame * SPEED * 0.07) * 8;
 
   return (
-    <AbsoluteFill style={{ background: "#e8d5a8", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: "#d9c291", overflow: "hidden" }}>
       <div
         style={{
           position: "absolute",
@@ -569,7 +569,7 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
         }}
       >
         <svg width={MAP_W} height={MAP_H} viewBox={`0 0 ${MAP_W} ${MAP_H}`}>
-          <rect width={MAP_W} height={MAP_H} fill="#d9c291" />
+          <rect width={MAP_W} height={MAP_H} fill="#c8b17f" />
           {Array.from({ length: 7 }).map((_, i) => (
             <line key={`h${i}`} x1={0} y1={(i * MAP_H) / 6} x2={MAP_W} y2={(i * MAP_H) / 6} stroke="#8c6f3e" strokeWidth="1.5" opacity="0.4" />
           ))}
@@ -582,7 +582,7 @@ export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
           <path d="M1040,440 Q1160,400 1240,500 Q1240,660 1140,780 Q1060,720 1040,600 Z" fill="#5c472c" />
           <path d="M1280,240 Q1520,180 1760,260 Q1840,380 1700,480 Q1520,500 1400,440 Q1280,400 1240,320 Z" fill="#5c472c" />
           <path d="M1720,680 Q1880,660 1960,740 Q1920,840 1800,840 Q1700,800 1720,680 Z" fill="#5c472c" />
-          <circle cx={x} cy={y} r={46 * pulse} fill="none" stroke="#d90429" strokeWidth="6" />
+          <circle cx={x} cy={y} r={44 * pulse} fill="none" stroke="#d90429" strokeWidth="6" />
           <circle cx={x} cy={y} r={18 * pulse} fill="#d90429" />
           {coord.label && (
             <text x={x + 34} y={y - 28} fill="#2b1d0e" fontSize="42" fontWeight="bold" fontFamily="Georgia, serif">
