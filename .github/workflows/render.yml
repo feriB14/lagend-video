@@ -23,20 +23,12 @@ jobs:
           npm ci
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install edge-tts
-      - name: Generate audio & sync durations
+      - name: Generate audio & sync word timings
         run: python generate_audio.py
-      - name: Debug story.json
-        run: cat story.json
-      - name: Debug audio files
-        run: ls -la public/audio/ || true
       - name: Render video
-        run: npx remotion render StoryVideo out/video.mp4 --log=verbose
+        run: npx remotion render StoryVideo out/video.mp4
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: rendered-video
-          path: |
-            out/
-            story.json
-            public/audio/
+          path: out/video.mp4
           retention-days: 7

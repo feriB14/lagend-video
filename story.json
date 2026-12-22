@@ -23,7 +23,12 @@
       "subtitle": "Menyusuri Selat Malaka",
       "visual": "Peta Selat Malaka",
       "duration": 5,
-      "map": { "lat": 2.5, "lon": 101.5, "label": "Selat Malaka", "zoom": 1.2 }
+      "map": {
+        "lat": 2.5,
+        "lon": 101.5,
+        "label": "Selat Malaka",
+        "zoom": 1.2
+      }
     }
   ]
 }

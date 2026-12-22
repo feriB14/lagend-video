@@ -123,7 +123,6 @@ const SceneView: React.FC<{ scene: SceneData; totalFrames: number }> = ({ scene,
     <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn * fadeOut }}>
       <SceneComp />
 
-      {/* Gradasi gelap hanya di bagian bawah agar teks terbaca, langit tetap terang */}
       <AbsoluteFill
         style={{
           background: "linear-gradient(to top, rgba(12, 8, 24, 0.88) 0%, rgba(12, 8, 24, 0.45) 28%, transparent 55%)",
@@ -160,7 +159,6 @@ const SceneView: React.FC<{ scene: SceneData; totalFrames: number }> = ({ scene,
         <WordLine words={words} activeIndex={activeIndex} />
       </AbsoluteFill>
 
-      {/* VO utuh 1 file per adegan */}
       <Audio src={staticFile(`audio/scene-${scene.id}.mp3`)} />
     </AbsoluteFill>
   );

@@ -23,7 +23,7 @@ async def gen_scene(scene: dict):
                     "start": round(start, 3),
                     "end": round(start + dur, 3),
                 })
-    total = (max((w["end"] for w in words), default=1.0)) + 0.4
+    total = max((w["end"] for w in words), default=1.0) + 0.4
     scene["words"] = words
     scene["duration"] = round(total, 3)
 
@@ -31,6 +31,7 @@ async def main():
     story_path = Path("story.json")
     story = json.loads(story_path.read_text(encoding="utf-8"))
     for scene in story["scenes"]:
+        scene.pop("words", None)  # buang words lama jika ada
         await gen_scene(scene)
     story_path.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
     print("generate_audio: done, scenes =", len(story["scenes"]))
