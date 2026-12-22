@@ -25,8 +25,8 @@ export type MapCoord = {
 
 export type WordData = {
   text: string;
-  audio: string; // path relatif di public, mis. "audio/scene-1-word-0.mp3"
-  duration: number; // detik
+  start: number; // detik relatif terhadap awal adegan
+  end: number;
 };
 
 export type SceneData = {
