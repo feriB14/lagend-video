@@ -4,125 +4,90 @@ import { MapCoord } from "../types";
 
 const GOLD = "#c9a96e";
 
-// Proyeksi equirectangular: lon -180..180 -> x 0..W, lat 90..-90 -> y 0..H
 const W = 1080;
-const H = 540;
+const H = 1920;
 
-function project(lat: number, lon: number, zoom: number) {
-  const x = ((lon + 180) / 360) * W;
-  const y = ((90 - lat) / 180) * H;
-  return { x, y, zoom };
+// Proyeksi equirectangular: lat -90..90 -> y 0..1080; lon -180..180 -> x 0..2160
+const MAP_W = 2160;
+const MAP_H = 1080;
+
+function project(lat: number, lon: number) {
+  const x = ((lon + 180) / 360) * MAP_W;
+  const y = ((90 - lat) / 180) * MAP_H;
+  return { x, y };
 }
 
 export const MapScene: React.FC<{ coord: MapCoord }> = ({ coord }) => {
   const frame = useCurrentFrame();
-  const zoom = coord.zoom ?? 1;
+  const zoom = coord.zoom ?? 2;
   const pulse = 1 + Math.sin(frame * 0.15) * 0.25;
   const reveal = interpolate(frame, [0, 30], [0, 1], {
     extrapolateRight: "clamp",
   });
 
-  const { x, y } = project(coord.lat, coord.lon, zoom);
+  const { x, y } = project(coord.lat, coord.lon);
 
   return (
     <AbsoluteFill
       style={{
         background: "radial-gradient(circle at 50% 40%, #1a1430 0%, #06060f 85%)",
-        justifyContent: "center",
-        alignItems: "center",
+        overflow: "hidden",
       }}
     >
       <div
         style={{
-          position: "relative",
-          width: W,
-          height: H,
+          position: "absolute",
+          width: MAP_W,
+          height: MAP_H,
+          left: W / 2 - x * zoom,
+          top: H / 2 - y * zoom,
           transform: `scale(${zoom})`,
-          transformOrigin: `${x}px ${y}px`,
+          transformOrigin: "0 0",
         }}
       >
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-          {/* grid garis lintang/bujur */}
+        <svg width={MAP_W} height={MAP_H} viewBox={`0 0 ${MAP_W} ${MAP_H}`}>
           {Array.from({ length: 7 }).map((_, i) => (
             <line
               key={`h${i}`}
               x1={0}
-              y1={(i * H) / 6}
-              x2={W}
-              y2={(i * H) / 6}
+              y1={(i * MAP_H) / 6}
+              x2={MAP_W}
+              y2={(i * MAP_H) / 6}
               stroke={GOLD}
-              strokeWidth="0.5"
+              strokeWidth="1"
               opacity="0.15"
             />
           ))}
           {Array.from({ length: 13 }).map((_, i) => (
             <line
               key={`v${i}`}
-              x1={(i * W) / 12}
+              x1={(i * MAP_W) / 12}
               y1={0}
-              x2={(i * W) / 12}
-              y2={H}
+              x2={(i * MAP_W) / 12}
+              y2={MAP_H}
               stroke={GOLD}
-              strokeWidth="0.5"
+              strokeWidth="1"
               opacity="0.15"
             />
           ))}
 
-          {/* daratan disederhanakan (generik, bukan Nusantara) */}
-          {/* Amerika Utara */}
-          <path
-            d="M120,120 Q200,90 280,130 Q300,190 240,230 Q180,240 140,200 Z"
-            fill="#15102a"
-            opacity={reveal}
-          />
-          {/* Amerika Selatan */}
-          <path
-            d="M260,280 Q310,260 330,310 Q320,380 280,410 Q250,380 250,330 Z"
-            fill="#15102a"
-            opacity={reveal}
-          />
-          {/* Eropa */}
-          <path
-            d="M500,120 Q560,100 600,140 Q610,180 560,200 Q510,190 500,160 Z"
-            fill="#15102a"
-            opacity={reveal}
-          />
-          {/* Afrika */}
-          <path
-            d="M520,220 Q580,200 620,250 Q620,330 570,390 Q530,360 520,300 Z"
-            fill="#15102a"
-            opacity={reveal}
-          />
-          {/* Asia */}
-          <path
-            d="M640,120 Q760,90 880,130 Q920,190 850,240 Q760,250 700,220 Q640,200 620,160 Z"
-            fill="#15102a"
-            opacity={reveal}
-          />
-          {/* Australia */}
-          <path
-            d="M860,340 Q940,330 980,370 Q960,420 900,420 Q850,400 860,340 Z"
-            fill="#15102a"
-            opacity={reveal}
-          />
+          {/* benua generik */}
+          <path d="M240,240 Q400,180 560,260 Q600,380 480,460 Q360,480 280,400 Z" fill="#15102a" opacity={reveal} />
+          <path d="M520,560 Q620,520 660,620 Q640,760 560,820 Q500,760 500,660 Z" fill="#15102a" opacity={reveal} />
+          <path d="M1000,240 Q1120,200 1200,280 Q1220,360 1120,400 Q1020,380 1000,320 Z" fill="#15102a" opacity={reveal} />
+          <path d="M1040,440 Q1160,400 1240,500 Q1240,660 1140,780 Q1060,720 1040,600 Z" fill="#15102a" opacity={reveal} />
+          <path d="M1280,240 Q1520,180 1760,260 Q1840,380 1700,480 Q1520,500 1400,440 Q1280,400 1240,320 Z" fill="#15102a" opacity={reveal} />
+          <path d="M1720,680 Q1880,660 1960,740 Q1920,840 1800,840 Q1700,800 1720,680 Z" fill="#15102a" opacity={reveal} />
 
-          {/* Penanda lokasi */}
-          <circle
-            cx={x}
-            cy={y}
-            r={14 * pulse}
-            fill="none"
-            stroke={GOLD}
-            strokeWidth="2"
-            opacity="0.7"
-          />
-          <circle cx={x} cy={y} r="6" fill={GOLD} />
+          {/* penanda */}
+          <circle cx={x} cy={y} r={40 * pulse} fill="none" stroke={GOLD} strokeWidth="4" opacity="0.7" />
+          <circle cx={x} cy={y} r="14" fill={GOLD} />
           {coord.label && (
             <text
-              x={x + 16}
-              y={y - 12}
+              x={x + 30}
+              y={y - 24}
               fill={GOLD}
-              fontSize="20"
+              fontSize="36"
               fontFamily="Georgia, serif"
             >
               {coord.label}
