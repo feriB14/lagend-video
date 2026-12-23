@@ -2,7 +2,11 @@ import asyncio, json, subprocess, re
 from pathlib import Path
 import edge_tts
 
-VOICE = "id-ID-GadisNeural"
+VOICE = "id-ID-ArdiNeural"
+RATE = "+7%"
+PITCH = "-2Hz"
+TAIL_GAP = 0.25
+
 OUT_DIR = Path("public/audio")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -19,7 +23,7 @@ def ffprobe_duration(mp3: Path) -> float:
     return float(out)
 
 async def tts_to_file(text: str, mp3: Path) -> float:
-    communicate = edge_tts.Communicate(text.strip(), VOICE)
+    communicate = edge_tts.Communicate(text.strip(), VOICE, rate=RATE, pitch=PITCH)
     with open(mp3, "wb") as f:
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
@@ -39,7 +43,6 @@ def build_words(text: str, total: float):
     return words
 
 def build_chunks(words):
-    """Pecah words menjadi chunk 3..5 kata, memprioritaskan tanda baca."""
     if not words:
         return []
     chunks = []
@@ -61,18 +64,15 @@ def build_chunks(words):
         remaining = len(words) - (i + 1)
         reached_max = len(buf) >= MAX_WORDS
 
-        # tutup chunk jika: tanda baca & sudah min, atau sudah max, atau sisa tidak cukup untuk chunk baru
         if ends_punct and len(buf) >= MIN_WORDS:
             flush(buf); buf = []
         elif reached_max:
-            # hindari sisa 1-2 kata -> gabung ke chunk ini
             if 0 < remaining < MIN_WORDS:
                 continue
             flush(buf); buf = []
         elif remaining == 0:
             flush(buf); buf = []
         elif 0 < remaining <= MIN_WORDS and len(buf) >= 1:
-            # sisa sedikit -> tampung ke chunk ini lalu tutup di akhir
             continue
     if buf:
         flush(buf)
@@ -82,10 +82,9 @@ async def main():
     story_path = Path("story.json")
     story = json.loads(story_path.read_text(encoding="utf-8"))
 
-    if story.get("hook"):
-        hook_mp3 = OUT_DIR / "hook.mp3"
-        hook_dur = await tts_to_file(story["hook"], hook_mp3)
-        story["hookDuration"] = round(hook_dur, 3)
+    # hook tidak lagi dipakai
+    story.pop("hook", None)
+    story.pop("hookDuration", None)
 
     for scene in story["scenes"]:
         scene.pop("words", None)
@@ -95,7 +94,7 @@ async def main():
         words = build_words(scene["narration"], dur)
         scene["words"] = words
         scene["chunks"] = build_chunks(words)
-        scene["duration"] = round(dur + 0.4, 3)
+        scene["duration"] = round(dur + TAIL_GAP, 3)
 
     if story.get("cta"):
         cta_mp3 = OUT_DIR / "cta.mp3"

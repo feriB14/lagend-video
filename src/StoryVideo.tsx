@@ -11,136 +11,12 @@ import {
 } from "remotion";
 import { StoryData, SceneData, ChunkData } from "./types";
 import { resolveSceneComponent, SceneSpeedProvider, SceneMetaProvider } from "./scenes";
+import { FontLoader } from "./fonts";
 
 const GOLD = "#ffd166";
 const FB_BLUE = "#1877F2";
 const HANDLE = "@fb.com/akang.verri";
-
-const TitleCard: React.FC<{ title: string; kicker?: string; hook?: string }> = ({
-  title,
-  kicker,
-  hook,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const intro = interpolate(frame, [0, fps * 0.7], [0, 1], {
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const lineGrow = interpolate(frame, [fps * 0.3, fps * 1.4], [0, 1], {
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const tracking = interpolate(frame, [0, fps * 1.6], [16, 6], {
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const maskReveal = interpolate(frame, [fps * 0.2, fps * 1.3], [100, 0], {
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const hookOpacity = interpolate(frame, [fps * 1.2, fps * 2], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  return (
-    <AbsoluteFill
-      style={{
-        background: "radial-gradient(circle at 50% 40%, #1b1730 0%, #07060f 75%)",
-        justifyContent: "center",
-        alignItems: "center",
-        overflow: "hidden",
-      }}
-    >
-      <AbsoluteFill style={{ opacity: 0.3 }}>
-        <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-          {Array.from({ length: 18 }).map((_, i) => (
-            <line key={`v${i}`} x1={540} y1={960} x2={-400 + i * 120} y2={1920} stroke={GOLD} strokeWidth="1" opacity="0.2" />
-          ))}
-          {Array.from({ length: 9 }).map((_, i) => (
-            <line key={`h${i}`} x1={0} y1={1080 + i * 90} x2={1080} y2={1080 + i * 90} stroke={GOLD} strokeWidth="1" opacity="0.16" />
-          ))}
-        </svg>
-      </AbsoluteFill>
-
-      <div
-        style={{
-          position: "absolute",
-          width: 900,
-          height: 900,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,209,102,0.16) 0%, transparent 70%)",
-          top: "32%",
-        }}
-      />
-
-      <div style={{ textAlign: "center", padding: "0 80px", opacity: intro }}>
-        {kicker ? (
-          <div
-            style={{
-              color: GOLD,
-              fontSize: 22,
-              letterSpacing: 10,
-              textTransform: "uppercase",
-              fontWeight: 600,
-              marginBottom: 26,
-              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-            }}
-          >
-            {kicker}
-          </div>
-        ) : null}
-
-        <div style={{ overflow: "hidden" }}>
-          <div
-            style={{
-              transform: `translateY(${maskReveal}%)`,
-              color: "#f7f4ee",
-              fontSize: 96,
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: tracking,
-              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-              textShadow: "0 8px 60px rgba(0,0,0,0.65)",
-            }}
-          >
-            {title}
-          </div>
-        </div>
-
-        <div
-          style={{
-            height: 2,
-            width: 380 * lineGrow,
-            background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`,
-            margin: "34px auto 0 auto",
-          }}
-        />
-
-        {hook ? (
-          <div
-            style={{
-              marginTop: 42,
-              color: "#e9e2f5",
-              fontSize: 38,
-              lineHeight: 1.4,
-              fontWeight: 500,
-              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-              opacity: hookOpacity,
-              maxWidth: 860,
-              marginLeft: "auto",
-              marginRight: "auto",
-            }}
-          >
-            {hook}
-          </div>
-        ) : null}
-      </div>
-    </AbsoluteFill>
-  );
-};
+const SANS = "'Inter', 'Poppins', 'Helvetica Neue', Arial, sans-serif";
 
 const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
   const frame = useCurrentFrame();
@@ -170,9 +46,9 @@ const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
             fontSize: 24,
             letterSpacing: 10,
             textTransform: "uppercase",
-            fontWeight: 700,
+            fontWeight: 800,
             marginBottom: 28,
-            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+            fontFamily: SANS,
           }}
         >
           TERIMA KASIH
@@ -184,7 +60,7 @@ const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
             fontWeight: 800,
             textAlign: "center",
             lineHeight: 1.3,
-            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+            fontFamily: SANS,
             maxWidth: 880,
             margin: "0 auto",
           }}
@@ -213,9 +89,9 @@ const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
           <span
             style={{
               color: "#f2ecff",
-              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+              fontFamily: SANS,
               fontSize: 22,
-              fontWeight: 700,
+              fontWeight: 800,
               letterSpacing: 1,
             }}
           >
@@ -227,13 +103,13 @@ const CtaCard: React.FC<{ cta: string }> = ({ cta }) => {
   );
 };
 
-const ChunkCaption: React.FC<{ chunk: ChunkData; activeWordIndex: number; enter: number; exit: number; textOpacity: number }> = ({
-  chunk,
-  activeWordIndex,
-  enter,
-  exit,
-  textOpacity,
-}) => {
+const ChunkCaption: React.FC<{
+  chunk: ChunkData;
+  activeWordIndex: number;
+  enter: number;
+  exit: number;
+  textOpacity: number;
+}> = ({ chunk, activeWordIndex, enter, exit, textOpacity }) => {
   const opacity = enter * exit * textOpacity;
   return (
     <div
@@ -243,7 +119,7 @@ const ChunkCaption: React.FC<{ chunk: ChunkData; activeWordIndex: number; enter:
         justifyContent: "center",
         gap: "6px 12px",
         maxWidth: 920,
-        fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+        fontFamily: "'Poppins', 'Inter', 'Helvetica Neue', Arial, sans-serif",
         fontSize: 46,
         lineHeight: 1.35,
         textAlign: "center",
@@ -284,8 +160,8 @@ const SceneView: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const fadeInEnd = Math.min(fps * 0.8, totalFrames * 0.25);
-  const fadeOutStart = Math.max(totalFrames - fps * 0.9, totalFrames * 0.7);
+  const fadeInEnd = Math.min(fps * 0.6, totalFrames * 0.25);
+  const fadeOutStart = Math.max(totalFrames - fps * 0.7, totalFrames * 0.7);
 
   const fadeIn = interpolate(frame, [0, fadeInEnd], [0, 1], {
     extrapolateRight: "clamp",
@@ -297,11 +173,10 @@ const SceneView: React.FC<{
     easing: Easing.inOut(Easing.cubic),
   });
 
-  // Teks: masuk setelah visual mulai terlihat, keluar lebih awal
-  const textInStart = fps * 0.35;
-  const textInEnd = fps * 0.9;
-  const textOutStart = totalFrames - fps * 0.55;
-  const textOutEnd = totalFrames - fps * 0.15;
+  const textInStart = fps * 0.25;
+  const textInEnd = fps * 0.75;
+  const textOutStart = totalFrames - fps * 0.45;
+  const textOutEnd = totalFrames - fps * 0.12;
 
   const textIn = interpolate(frame, [textInStart, textInEnd], [0, 1], {
     extrapolateLeft: "clamp",
@@ -361,7 +236,6 @@ const SceneView: React.FC<{
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      {/* Layer visual */}
       <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
         <SceneSpeedProvider durationSec={scene.duration}>
           <SceneMetaProvider meta={{ continuingMap }}>
@@ -376,7 +250,6 @@ const SceneView: React.FC<{
         />
       </AbsoluteFill>
 
-      {/* Layer teks, fade sendiri */}
       <AbsoluteFill
         style={{
           justifyContent: "flex-end",
@@ -393,7 +266,7 @@ const SceneView: React.FC<{
             backgroundColor: GOLD,
             fontSize: 24,
             fontWeight: 800,
-            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+            fontFamily: SANS,
             letterSpacing: 4,
             textTransform: "uppercase",
             padding: "6px 20px",
@@ -430,12 +303,11 @@ const TransitionVeil: React.FC<{
   const frame = useCurrentFrame();
   let opacity = 0;
   for (const sf of switchFrames) {
-    // lewati jika frame ini berada dalam daftar skip (pergantian peta ke peta)
     if (skipFrames.some((x) => Math.abs(x - sf) < 0.5)) continue;
     const dist = Math.abs(frame - sf);
-    const range = fps * 0.45;
+    const range = fps * 0.35;
     if (dist < range) {
-      const o = interpolate(dist, [0, range], [0.55, 0], {
+      const o = interpolate(dist, [0, range], [0.45, 0], {
         extrapolateRight: "clamp",
         easing: Easing.out(Easing.quad),
       });
@@ -493,9 +365,9 @@ const Watermark: React.FC = () => {
       <span
         style={{
           color: "#f2ecff",
-          fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+          fontFamily: SANS,
           fontSize: 22,
-          fontWeight: 700,
+          fontWeight: 800,
           letterSpacing: 1,
           textShadow: "0 2px 6px rgba(0,0,0,0.8)",
         }}
@@ -508,36 +380,26 @@ const Watermark: React.FC = () => {
 
 export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
   const { fps } = useVideoConfig();
-
-  const hookDurationSec = (story as any).hookDuration as number | undefined;
   const ctaDurationSec = (story as any).ctaDuration as number | undefined;
 
-  const titleDuration = Math.round(
-    story.hook
-      ? Math.max(fps * 3, (hookDurationSec ?? 0) * fps + fps * 1.2)
-      : fps * 3
-  );
-
   const ctaDuration = story.cta
-    ? Math.round((ctaDurationSec ?? 3) * fps + fps * 1.5)
+    ? Math.round((ctaDurationSec ?? 3) * fps + fps * 1.2)
     : 0;
 
-  let offset = titleDuration;
-  const switchFrames: number[] = [titleDuration];
+  let offset = 0;
+  const switchFrames: number[] = [];
   const skipVeilFrames: number[] = [];
 
-  // Hitung apakah adegan sebelumnya/berikutnya juga peta
   const isMap = (s?: SceneData) => !!s && !!s.map;
 
   const seqs = story.scenes.map((scene, idx) => {
     const from = offset;
     const dur = Math.max(1, Math.round(scene.duration * fps));
     offset += dur;
-    switchFrames.push(offset);
+    if (idx > 0) switchFrames.push(from);
 
     const continuingMap = idx > 0 && isMap(scene) && isMap(story.scenes[idx - 1]);
     if (continuingMap) {
-      // titik pergantian ini (batas awal scene ini) dilewati veil
       skipVeilFrames.push(from);
     }
 
@@ -555,12 +417,7 @@ export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
   }
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Sequence from={0} durationInFrames={titleDuration}>
-        <TitleCard title={story.title} kicker={story.kicker} hook={story.hook} />
-        {story.hook ? <Audio src={staticFile("audio/hook.mp3")} /> : null}
-      </Sequence>
-
+    <FontLoader>
       {seqs}
 
       {story.cta ? (
@@ -573,6 +430,6 @@ export const StoryVideo: React.FC<{ story: StoryData }> = ({ story }) => {
       <TransitionVeil switchFrames={switchFrames} skipFrames={skipVeilFrames} fps={fps} />
       <ProgressBar />
       <Watermark />
-    </AbsoluteFill>
+    </FontLoader>
   );
 };

@@ -11,24 +11,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install dependencies
         run: |
           npm ci
-          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install edge-tts
+
       - name: Generate audio & sync word timings
         run: python generate_audio.py
+
       - name: Render video
         run: npx remotion render StoryVideo out/video.mp4
+
+      - name: Rename video by story title
+        run: |
+          TITLE=$(python - << 'PY'
+          import json, re
+          d = json.load(open('story.json', encoding='utf-8'))
+          t = d.get('title', 'video')
+          slug = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+          if len(slug) > 60:
+              slug = slug[:60].rstrip('-')
+          print(slug or 'video')
+          PY
+          )
+          echo "VIDEO_TITLE=$TITLE" >> $GITHUB_ENV
+          mv out/video.mp4 "out/${TITLE}.mp4"
+          echo "VIDEO_FILE=out/${TITLE}.mp4" >> $GITHUB_ENV
+
       - uses: actions/upload-artifact@v4
         with:
-          name: rendered-video
-          path: out/video.mp4
+          name: ${{ env.VIDEO_TITLE }}
+          path: ${{ env.VIDEO_FILE }}
           retention-days: 7
