@@ -1,79 +1,452 @@
 {
-  "title": "Prasasti Kutukan Sejarah Nusantara",
-  "cta": "Simak fakta sejarah prasasti Nusantara lainnya.",
-  "sceneTypes": [
-    "prasastiTelagaBatu",
-    "petaSumatraSelatan",
-    "ukiranSumpahSetia",
-    "prasastiKotaKapur",
-    "petaBangkaBelitung",
-    "sanksiPengkhianatAir",
-    "prasastiKarangBerahi",
-    "petaJambiSungai",
-    "filologMembacaBatu"
-  ],
+  "title": "Khalid bin Walid",
+  "cta": "Simak kisah panglima tak terkalahkan ini dan bagikan inspirasi sejarahnya.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Prasasti Telaga Batu menyimpan sumpah kerajaan.",
-      "subtitle": "Sumpah Telaga Batu",
-      "visual": "Prasasti batu berukir",
-      "sceneType": "prasastiTelagaBatu",
-      "map": null,
-      "characters": []
+      "narration": "Khalid lahir di keluarga bangsawan Quraisy Mekkah.",
+      "subtitle": "Lahir di Mekkah",
+      "visual": "Kota gurun Mekkah",
+      "sceneType": "village",
+      "map": {
+        "lat": 21.4225,
+        "lon": 39.8262,
+        "label": "Mekkah",
+        "zoom": 4
+      },
+      "characters": [
+        {
+          "who": "anakLaki",
+          "action": "diam",
+          "x": 0.5,
+          "y": 0.82,
+          "scale": 0.55,
+          "facing": "depan"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "sun",
+          "layer": "sky",
+          "x": 0.82,
+          "y": 0.16,
+          "scale": 1.1,
+          "action": "pulse"
+        },
+        {
+          "kind": "palm",
+          "layer": "back",
+          "x": 0.15,
+          "y": 0.72,
+          "scale": 1.0,
+          "action": "sway"
+        },
+        {
+          "kind": "house",
+          "layer": "mid",
+          "x": 0.78,
+          "y": 0.74,
+          "scale": 0.9,
+          "action": "idle"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 25,
+          "opacity": 0.35
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomIn",
+        "zoom": 1.08
+      },
+      "transition": "crossfade"
     },
     {
       "id": 2,
-      "narration": "Batu ini ditemukan di Palembang.",
-      "subtitle": "Lokasi Palembang",
-      "visual": "Peta Sumatra Selatan",
-      "sceneType": "petaSumatraSelatan",
-      "map": {
-        "lat": -2.9761,
-        "lon": 104.7754,
-        "label": "Palembang",
-        "zoom": 4
+      "narration": "Sejak muda ia mahir berkuda dan bermain pedang.",
+      "subtitle": "Latihan pedang muda",
+      "visual": "Latihan kavaleri gurun",
+      "sceneType": "swordDuel",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 35,
+          "opacity": 0.5
+        }
+      ],
+      "camera": {
+        "preset": "pushIn",
+        "zoom": 1.15
       },
-      "characters": []
+      "transition": "maskReveal"
     },
     {
       "id": 3,
-      "narration": "Teksnya memperingatkan pengkhianat Sriwijaya.",
-      "subtitle": "Peringatan pengkhianat",
-      "visual": "Aksara Pallawa terpahat",
-      "sceneType": "ukiranSumpahSetia",
+      "narration": "Pada Perang Uhud ia memimpin sayap kavaleri Quraisy.",
+      "subtitle": "Manuver di Uhud",
+      "visual": "Serangan bukit Uhud",
+      "sceneType": "battle",
       "map": null,
-      "characters": []
+      "characters": [
+        {
+          "who": "pria",
+          "action": "berlari",
+          "x": 0.65,
+          "y": 0.8,
+          "scale": 0.62,
+          "facing": "kiri"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "mountain",
+          "layer": "far",
+          "x": 0.35,
+          "y": 0.55,
+          "scale": 1.5,
+          "action": "idle"
+        },
+        {
+          "kind": "horse",
+          "layer": "mid",
+          "x": 0.5,
+          "y": 0.82,
+          "scale": 1.1,
+          "action": "bob",
+          "flip": true
+        },
+        {
+          "kind": "spear",
+          "layer": "front",
+          "x": 0.25,
+          "y": 0.78,
+          "scale": 0.9,
+          "action": "idle"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 50,
+          "opacity": 0.65
+        }
+      ],
+      "camera": {
+        "preset": "panLeft",
+        "zoom": 1.1
+      },
+      "transition": "zoomBlur"
     },
     {
       "id": 4,
-      "narration": "Prasasti Kota Kapur memuat kutukan politik.",
-      "subtitle": "Kutukan Kota Kapur",
-      "visual": "Prasasti Kota Kapur",
-      "sceneType": "prasastiKotaKapur",
-      "map": null,
-      "characters": []
+      "narration": "Tahun kedelapan Hijriah ia memeluk Islam di Madinah.",
+      "subtitle": "Syahadat di Madinah",
+      "visual": "Perjalanan ke Madinah",
+      "sceneType": "journey",
+      "map": {
+        "lat": 22.95,
+        "lon": 39.7,
+        "label": "Mekkah ke Madinah",
+        "zoom": 3,
+        "route": [
+          {
+            "lat": 21.4225,
+            "lon": 39.8262,
+            "label": "Mekkah"
+          },
+          {
+            "lat": 24.4672,
+            "lon": 39.6111,
+            "label": "Madinah"
+          }
+        ]
+      },
+      "characters": [
+        {
+          "who": "pria",
+          "action": "jalan",
+          "x": 0.52,
+          "y": 0.82,
+          "scale": 0.6,
+          "facing": "depan"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "star",
+          "layer": "sky",
+          "x": 0.7,
+          "y": 0.2,
+          "scale": 1.0,
+          "action": "blink"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "wind",
+          "count": 20,
+          "opacity": 0.3
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomOut",
+        "zoom": 1.05
+      },
+      "transition": "wipe"
     },
     {
       "id": 5,
-      "narration": "Prasasti itu berasal dari Pulau Bangka.",
-      "subtitle": "Pulau Bangka",
-      "visual": "Peta Pulau Bangka",
-      "sceneType": "petaBangkaBelitung",
-      "map": {
-        "lat": -2.1333,
-        "lon": 106.1167,
-        "label": "Kota Kapur, Bangka",
-        "zoom": 4
+      "narration": "Rasulullah menjulukinya Saifullah, Pedang Allah yang Terhunus.",
+      "subtitle": "Gelar Saifullah",
+      "visual": "Pedang bercahaya emas",
+      "sceneType": "saifullahSeal",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "fireflies",
+          "count": 40,
+          "opacity": 0.8
+        }
+      ],
+      "camera": {
+        "preset": "pushIn",
+        "zoom": 1.12
       },
-      "characters": []
+      "transition": "lightLeak"
     },
     {
       "id": 6,
-      "narration": "Ritual air sumpah mengikat pejabat.",
-      "subtitle": "Ritual air sumpah",
-      "visual": "Pancuran air suci",
-      "sceneType": "sanksiPengkhianatAir",
+      "narration": "Di Mu'tah ia menyelamatkan pasukan dengan taktik mundur cerdik.",
+      "subtitle": "Taktik Perang Mu'tah",
+      "visual": "Formasi mundur Mu'tah",
+      "sceneType": "hero",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "bicara",
+          "x": 0.5,
+          "y": 0.82,
+          "scale": 0.65,
+          "facing": "depan"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "banner",
+          "layer": "back",
+          "x": 0.22,
+          "y": 0.68,
+          "scale": 1.1,
+          "action": "sway",
+          "tint": "#d4af37"
+        },
+        {
+          "kind": "shield",
+          "layer": "mid",
+          "x": 0.75,
+          "y": 0.8,
+          "scale": 0.85,
+          "action": "idle"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "smoke",
+          "count": 30,
+          "opacity": 0.45
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomIn",
+        "zoom": 1.08
+      },
+      "transition": "cameraMove"
+    },
+    {
+      "id": 7,
+      "narration": "Ia menumpas nabi palsu pada Perang Riddah.",
+      "subtitle": "Perang Riddah",
+      "visual": "Medan perang Riddah",
+      "sceneType": "battle",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "berlari",
+          "x": 0.48,
+          "y": 0.82,
+          "scale": 0.65,
+          "facing": "kanan"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "fire",
+          "layer": "back",
+          "x": 0.8,
+          "y": 0.78,
+          "scale": 1.2,
+          "action": "flicker"
+        },
+        {
+          "kind": "flag",
+          "layer": "mid",
+          "x": 0.2,
+          "y": 0.72,
+          "scale": 1.0,
+          "action": "sway"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "embers",
+          "count": 45,
+          "opacity": 0.7
+        }
+      ],
+      "camera": {
+        "preset": "tiltUp",
+        "zoom": 1.12
+      },
+      "transition": "zoomBlur"
+    },
+    {
+      "id": 8,
+      "narration": "Pasukannya melintasi gurun menuju Irak dan Syam.",
+      "subtitle": "Ekspedisi Irak-Syam",
+      "visual": "Peta ekspedisi Syam",
+      "sceneType": "journey",
+      "map": {
+        "lat": 31.5,
+        "lon": 40.5,
+        "label": "Arabia ke Irak & Syam",
+        "zoom": 3,
+        "route": [
+          {
+            "lat": 24.4672,
+            "lon": 39.6111,
+            "label": "Madinah"
+          },
+          {
+            "lat": 31.2653,
+            "lon": 45.284,
+            "label": "Irak"
+          },
+          {
+            "lat": 33.5138,
+            "lon": 36.2765,
+            "label": "Damaskus"
+          }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        {
+          "kind": "cloud",
+          "layer": "sky",
+          "x": 0.3,
+          "y": 0.22,
+          "scale": 1.2,
+          "action": "float"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 40,
+          "opacity": 0.55
+        }
+      ],
+      "camera": {
+        "preset": "panRight",
+        "zoom": 1.06
+      },
+      "transition": "wipe"
+    },
+    {
+      "id": 9,
+      "narration": "Di Yarmuk ia menyatukan kavaleri mengalahkan pasukan besar.",
+      "subtitle": "Kemenangan Yarmuk",
+      "visual": "Manuver kavaleri Yarmuk",
+      "sceneType": "yarmukCharge",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 55,
+          "opacity": 0.7
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomIn",
+        "zoom": 1.15
+      },
+      "transition": "cut"
+    },
+    {
+      "id": 10,
+      "narration": "Ia tetap taat meski dicopot dari jabatan panglima.",
+      "subtitle": "Taat tanpa pamrih",
+      "visual": "Musyawarah penuh hormat",
+      "sceneType": "council",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "duduk",
+          "x": 0.35,
+          "y": 0.8,
+          "scale": 0.58,
+          "facing": "depan"
+        },
+        {
+          "who": "pria",
+          "action": "bicara",
+          "x": 0.65,
+          "y": 0.8,
+          "scale": 0.58,
+          "facing": "depan"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "lamp",
+          "layer": "mid",
+          "x": 0.5,
+          "y": 0.55,
+          "scale": 0.9,
+          "action": "flicker"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "fog",
+          "count": 15,
+          "opacity": 0.25
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomOut",
+        "zoom": 1.04
+      },
+      "transition": "crossfade"
+    },
+    {
+      "id": 11,
+      "narration": "Ia wafat di ranjang, tubuhnya penuh bekas luka.",
+      "subtitle": "Wafat penuh kehormatan",
+      "visual": "Kenangan sang panglima",
+      "sceneType": "funeral",
       "map": null,
       "characters": [
         {
@@ -84,48 +457,37 @@
           "scale": 0.58,
           "facing": "depan"
         }
-      ]
-    },
-    {
-      "id": 7,
-      "narration": "Prasasti Karang Berahi menuliskan ancaman serupa.",
-      "subtitle": "Karang Berahi",
-      "visual": "Prasasti Karang Berahi",
-      "sceneType": "prasastiKarangBerahi",
-      "map": null,
-      "characters": []
-    },
-    {
-      "id": 8,
-      "narration": "Situsnya berada di hulu Jambi.",
-      "subtitle": "Hulu Jambi",
-      "visual": "Peta wilayah Jambi",
-      "sceneType": "petaJambiSungai",
-      "map": {
-        "lat": -1.85,
-        "lon": 102.75,
-        "label": "Karang Berahi, Jambi",
-        "zoom": 4
-      },
-      "characters": []
-    },
-    {
-      "id": 9,
-      "narration": "Kutukan ini alat hukum negara kuno.",
-      "subtitle": "Fungsi hukum kuno",
-      "visual": "Epigraf meneliti prasasti",
-      "sceneType": "filologMembacaBatu",
-      "map": null,
-      "characters": [
+      ],
+      "objects": [
         {
-          "who": "wanita",
-          "action": "bicara",
-          "x": 0.5,
+          "kind": "moon",
+          "layer": "sky",
+          "x": 0.78,
+          "y": 0.2,
+          "scale": 1.15,
+          "action": "pulse"
+        },
+        {
+          "kind": "candle",
+          "layer": "front",
+          "x": 0.25,
           "y": 0.84,
-          "scale": 0.6,
-          "facing": "depan"
+          "scale": 0.85,
+          "action": "flicker"
         }
-      ]
+      ],
+      "effects": [
+        {
+          "kind": "smoke",
+          "count": 20,
+          "opacity": 0.35
+        }
+      ],
+      "camera": {
+        "preset": "tiltDown",
+        "zoom": 1.05
+      },
+      "transition": "fadeBlack"
     }
   ]
 }
