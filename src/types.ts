@@ -22,9 +22,15 @@ export type SceneType =
   | "stones"
   | "rooster"
   | "fire"
-  | "catfishPond"
-  | "lamonganGate"
-  | "oathScroll"
+  | "filologMembacaBatu"
+  | "petaBangkaBelitung"
+  | "petaJambiSungai"
+  | "petaSumatraSelatan"
+  | "prasastiKarangBerahi"
+  | "prasastiKotaKapur"
+  | "prasastiTelagaBatu"
+  | "sanksiPengkhianatAir"
+  | "ukiranSumpahSetia"
 ;
 
 export type MapPoint = {
@@ -53,6 +59,29 @@ export type ChunkData = {
   words: WordData[];
 };
 
+export type CharacterWho = "pria" | "wanita" | "anakLaki" | "anakPerempuan";
+export type CharacterAction =
+  | "jalan"
+  | "berlari"
+  | "melompat"
+  | "duduk"
+  | "bicara"
+  | "diam"
+  | "melambai";
+export type CharacterFacing = "kiri" | "kanan" | "depan";
+
+export type CharacterData = {
+  who: CharacterWho;
+  action: CharacterAction;
+  x: number;      // 0..1 posisi horizontal
+  y: number;      // 0..1 posisi kaki (bawah karakter)
+  scale?: number; // 0.3..0.8 (default 0.5)
+  facing?: CharacterFacing;
+  shirt?: string;
+  hair?: string;
+  skin?: string;
+};
+
 export type SceneData = {
   id: number;
   narration: string;
@@ -63,6 +92,7 @@ export type SceneData = {
   map?: MapCoord | null;
   words?: WordData[];
   chunks?: ChunkData[];
+  characters?: CharacterData[];
 };
 
 export type StoryData = {

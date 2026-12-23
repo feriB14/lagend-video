@@ -1,93 +1,131 @@
 {
-  "title": "Legenda Kota Lamongan",
-  "kicker": "LEGENDA NUSANTARA",
-  "hook": "Tahukah kamu, mengapa warga Lamongan pantang menyantap ikan lele hingga turun-temurun?",
-  "cta": "Ikuti kisah selanjutnya untuk mengungkap misteri dan sejarah kota-kota besar lainnya di Nusantara!",
+  "title": "Prasasti Kutukan Sejarah Nusantara",
+  "cta": "Simak fakta sejarah prasasti Nusantara lainnya.",
+  "sceneTypes": [
+    "prasastiTelagaBatu",
+    "petaSumatraSelatan",
+    "ukiranSumpahSetia",
+    "prasastiKotaKapur",
+    "petaBangkaBelitung",
+    "sanksiPengkhianatAir",
+    "prasastiKarangBerahi",
+    "petaJambiSungai",
+    "filologMembacaBatu"
+  ],
   "scenes": [
     {
       "id": 1,
-      "narration": "Pada abad keenam belas, wilayah pesisir utara Jawa Timur yang kini bernama Lamongan dipimpin oleh tokoh bijaksana bernama Mbah Lamong.",
-      "subtitle": "Kepemimpinan Mbah Lamong",
-      "visual": "Siluet pemimpin desa",
-      "sceneType": "village",
-      "map": {
-        "lat": -7.1167,
-        "lon": 112.4167,
-        "label": "Lamongan",
-        "zoom": 3
-      }
+      "narration": "Prasasti Telaga Batu menyimpan sumpah kerajaan.",
+      "subtitle": "Sumpah Telaga Batu",
+      "visual": "Prasasti batu berukir",
+      "sceneType": "prasastiTelagaBatu",
+      "map": null,
+      "characters": []
     },
     {
       "id": 2,
-      "narration": "Di bawah naungan Giri Kedaton, seorang pemuda bernama Hadi datang membawa kedamaian dan menata kehidupan masyarakat di kawasan tersebut.",
-      "subtitle": "Hadi membawa kedamaian",
-      "visual": "Perjalanan menuju desa",
-      "sceneType": "journey",
-      "map": null
+      "narration": "Batu ini ditemukan di Palembang.",
+      "subtitle": "Lokasi Palembang",
+      "visual": "Peta Sumatra Selatan",
+      "sceneType": "petaSumatraSelatan",
+      "map": {
+        "lat": -2.9761,
+        "lon": 104.7754,
+        "label": "Palembang",
+        "zoom": 4
+      },
+      "characters": []
     },
     {
       "id": 3,
-      "narration": "Rakyat sangat menghormatinya dan menjulukinya Mbah Lamong karena sifatnya yang selalu momong atau mengayomi warga tanpa memandang derajat.",
-      "subtitle": "Julukan Mbah Lamong",
-      "visual": "Musyawarah bersama warga",
-      "sceneType": "council",
-      "map": null
+      "narration": "Teksnya memperingatkan pengkhianat Sriwijaya.",
+      "subtitle": "Peringatan pengkhianat",
+      "visual": "Aksara Pallawa terpahat",
+      "sceneType": "ukiranSumpahSetia",
+      "map": null,
+      "characters": []
     },
     {
       "id": 4,
-      "narration": "Tepat pada tanggal dua puluh enam Mei tahun seribu lima ratus enam puluh sembilan, Sunan Giri Keempat melantik Hadi menjadi adipati pertama.",
-      "subtitle": "Pelantikan Adipati Pertama",
-      "visual": "Upacara penobatan adipati",
-      "sceneType": "coronation",
-      "map": null
+      "narration": "Prasasti Kota Kapur memuat kutukan politik.",
+      "subtitle": "Kutukan Kota Kapur",
+      "visual": "Prasasti Kota Kapur",
+      "sceneType": "prasastiKotaKapur",
+      "map": null,
+      "characters": []
     },
     {
       "id": 5,
-      "narration": "Ia kemudian bergelar Tumenggung Surajaya atau Ronggohadi, dan sejak saat itu tanah kepemimpinannya resmi dikenal sebagai Kadipaten Lamongan.",
-      "subtitle": "Lahirnya Kadipaten Lamongan",
-      "visual": "Singgasana Kadipaten Lamongan",
-      "sceneType": "throne",
-      "map": null
+      "narration": "Prasasti itu berasal dari Pulau Bangka.",
+      "subtitle": "Pulau Bangka",
+      "visual": "Peta Pulau Bangka",
+      "sceneType": "petaBangkaBelitung",
+      "map": {
+        "lat": -2.1333,
+        "lon": 106.1167,
+        "label": "Kota Kapur, Bangka",
+        "zoom": 4
+      },
+      "characters": []
     },
     {
       "id": 6,
-      "narration": "Namun, legenda paling terkenal di Lamongan justru lahir dari kisah sumpah leluhur yang melibatkan seekor ikan lele sakti.",
-      "subtitle": "Legenda ikan lele",
-      "visual": "Ikan lele bercahaya di air",
-      "sceneType": "catfishPond",
-      "map": null
+      "narration": "Ritual air sumpah mengikat pejabat.",
+      "subtitle": "Ritual air sumpah",
+      "visual": "Pancuran air suci",
+      "sceneType": "sanksiPengkhianatAir",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "diam",
+          "x": 0.5,
+          "y": 0.82,
+          "scale": 0.58,
+          "facing": "depan"
+        }
+      ]
     },
     {
       "id": 7,
-      "narration": "Alkisah, salah satu keturunan Mbah Lamong bernama Boyopati terdesak dalam pertarungan sengit dan melarikan diri ke tepi sebuah telaga.",
-      "subtitle": "Boyopati terdesak di telaga",
-      "visual": "Pertarungan sengit prajurit",
-      "sceneType": "battle",
-      "map": null
+      "narration": "Prasasti Karang Berahi menuliskan ancaman serupa.",
+      "subtitle": "Karang Berahi",
+      "visual": "Prasasti Karang Berahi",
+      "sceneType": "prasastiKarangBerahi",
+      "map": null,
+      "characters": []
     },
     {
       "id": 8,
-      "narration": "Saat musuh mengejar, ribuan ikan lele di telaga itu muncul menutupi permukaan air untuk menyamarkan jejak persembunyian Boyopati.",
-      "subtitle": "Lele menyamarkan jejak",
-      "visual": "Kawanan lele di telaga",
-      "sceneType": "catfishPond",
-      "map": null
+      "narration": "Situsnya berada di hulu Jambi.",
+      "subtitle": "Hulu Jambi",
+      "visual": "Peta wilayah Jambi",
+      "sceneType": "petaJambiSungai",
+      "map": {
+        "lat": -1.85,
+        "lon": 102.75,
+        "label": "Karang Berahi, Jambi",
+        "zoom": 4
+      },
+      "characters": []
     },
     {
       "id": 9,
-      "narration": "Berkat pertolongan kawanan lele tersebut, nyawa Boyopati selamat dan ia pun mengucapkan sumpah setia yang diwariskan kepada seluruh keturunannya.",
-      "subtitle": "Sumpah setia Boyopati",
-      "visual": "Ikrar di tepi telaga",
-      "sceneType": "oathScroll",
-      "map": null
-    },
-    {
-      "id": 10,
-      "narration": "Hingga hari ini, pantangan memakan ikan lele dan semangat mengayomi Mbah Lamong tetap hidup sebagai identitas budaya masyarakat Lamongan.",
-      "subtitle": "Warisan budaya Lamongan",
-      "visual": "Gapura selamat datang Lamongan",
-      "sceneType": "lamonganGate",
-      "map": null
+      "narration": "Kutukan ini alat hukum negara kuno.",
+      "subtitle": "Fungsi hukum kuno",
+      "visual": "Epigraf meneliti prasasti",
+      "sceneType": "filologMembacaBatu",
+      "map": null,
+      "characters": [
+        {
+          "who": "wanita",
+          "action": "bicara",
+          "x": 0.5,
+          "y": 0.84,
+          "scale": 0.6,
+          "facing": "depan"
+        }
+      ]
     }
   ]
 }

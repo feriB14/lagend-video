@@ -4,7 +4,7 @@ import { StoryVideo } from "./StoryVideo";
 import storyData from "../story.json";
 import { StoryData } from "./types";
 
-const story = storyData as StoryData;
+const story = storyData as unknown as StoryData;
 const fps = 30;
 
 const ctaDurationSec = (story as any).ctaDuration as number | undefined;

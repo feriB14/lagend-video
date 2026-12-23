@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { StoryData, SceneData, ChunkData } from "./types";
 import { resolveSceneComponent, SceneSpeedProvider, SceneMetaProvider } from "./scenes";
+import { CharacterLayer } from "./scenes/CharacterLayer";
 import { FontLoader } from "./fonts";
 
 const GOLD = "#ffd166";
@@ -240,6 +241,9 @@ const SceneView: React.FC<{
         <SceneSpeedProvider durationSec={scene.duration}>
           <SceneMetaProvider meta={{ continuingMap }}>
             <SceneComp />
+            {scene.characters && scene.characters.length > 0 ? (
+              <CharacterLayer characters={scene.characters} />
+            ) : null}
           </SceneMetaProvider>
         </SceneSpeedProvider>
         <AbsoluteFill

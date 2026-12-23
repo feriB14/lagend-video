@@ -28,6 +28,15 @@ import { MapScene } from "./MapScene";
 import { CatfishPondScene } from "./CatfishPondScene";
 import { LamonganGateScene } from "./LamonganGateScene";
 import { OathScrollScene } from "./OathScrollScene";
+import { FilologMembacaBatuScene } from "./FilologMembacaBatuScene";
+import { PetaBangkaBelitungScene } from "./PetaBangkaBelitungScene";
+import { PetaJambiSungaiScene } from "./PetaJambiSungaiScene";
+import { PetaSumatraSelatanScene } from "./PetaSumatraSelatanScene";
+import { PrasastiKarangBerahiScene } from "./PrasastiKarangBerahiScene";
+import { PrasastiKotaKapurScene } from "./PrasastiKotaKapurScene";
+import { PrasastiTelagaBatuScene } from "./PrasastiTelagaBatuScene";
+import { SanksiPengkhianatAirScene } from "./SanksiPengkhianatAirScene";
+import { UkiranSumpahSetiaScene } from "./UkiranSumpahSetiaScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -56,6 +65,15 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   catfishPond: CatfishPondScene,
   lamonganGate: LamonganGateScene,
   oathScroll: OathScrollScene,
+  filologMembacaBatu: FilologMembacaBatuScene,
+  petaBangkaBelitung: PetaBangkaBelitungScene,
+  petaJambiSungai: PetaJambiSungaiScene,
+  petaSumatraSelatan: PetaSumatraSelatanScene,
+  prasastiKarangBerahi: PrasastiKarangBerahiScene,
+  prasastiKotaKapur: PrasastiKotaKapurScene,
+  prasastiTelagaBatu: PrasastiTelagaBatuScene,
+  sanksiPengkhianatAir: SanksiPengkhianatAirScene,
+  ukiranSumpahSetia: UkiranSumpahSetiaScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };
