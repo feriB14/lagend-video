@@ -1,13 +1,13 @@
 {
-  "title": "Khalid bin Walid",
-  "cta": "Simak kisah panglima tak terkalahkan ini dan bagikan inspirasi sejarahnya.",
+  "title": "Asal Usul Ka'bah",
+  "cta": "Mari jaga keteladanan Ibrahim dan Hajar dalam kehidupan sehari-hari.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Khalid lahir di keluarga bangsawan Quraisy Mekkah.",
-      "subtitle": "Lahir di Mekkah",
-      "visual": "Kota gurun Mekkah",
-      "sceneType": "village",
+      "narration": "Di lembah gersang Mekkah, Hajar menanti bersama Ismail.",
+      "subtitle": "Lembah gersang Mekkah",
+      "visual": "Gurun dan perpisahan",
+      "sceneType": "journey",
       "map": {
         "lat": 21.4225,
         "lon": 39.8262,
@@ -16,11 +16,19 @@
       },
       "characters": [
         {
-          "who": "anakLaki",
-          "action": "diam",
-          "x": 0.5,
+          "who": "wanita",
+          "action": "duduk",
+          "x": 0.45,
           "y": 0.82,
-          "scale": 0.55,
+          "scale": 0.58,
+          "facing": "depan"
+        },
+        {
+          "who": "anakLaki",
+          "action": "duduk",
+          "x": 0.56,
+          "y": 0.84,
+          "scale": 0.42,
           "facing": "depan"
         }
       ],
@@ -29,102 +37,23 @@
           "kind": "sun",
           "layer": "sky",
           "x": 0.82,
-          "y": 0.16,
+          "y": 0.18,
           "scale": 1.1,
           "action": "pulse"
         },
         {
-          "kind": "palm",
-          "layer": "back",
-          "x": 0.15,
-          "y": 0.72,
-          "scale": 1.0,
-          "action": "sway"
-        },
-        {
-          "kind": "house",
-          "layer": "mid",
-          "x": 0.78,
-          "y": 0.74,
-          "scale": 0.9,
-          "action": "idle"
-        }
-      ],
-      "effects": [
-        {
-          "kind": "dust",
-          "count": 25,
-          "opacity": 0.35
-        }
-      ],
-      "camera": {
-        "preset": "slowZoomIn",
-        "zoom": 1.08
-      },
-      "transition": "crossfade"
-    },
-    {
-      "id": 2,
-      "narration": "Sejak muda ia mahir berkuda dan bermain pedang.",
-      "subtitle": "Latihan pedang muda",
-      "visual": "Latihan kavaleri gurun",
-      "sceneType": "swordDuel",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "dust",
-          "count": 35,
-          "opacity": 0.5
-        }
-      ],
-      "camera": {
-        "preset": "pushIn",
-        "zoom": 1.15
-      },
-      "transition": "maskReveal"
-    },
-    {
-      "id": 3,
-      "narration": "Pada Perang Uhud ia memimpin sayap kavaleri Quraisy.",
-      "subtitle": "Manuver di Uhud",
-      "visual": "Serangan bukit Uhud",
-      "sceneType": "battle",
-      "map": null,
-      "characters": [
-        {
-          "who": "pria",
-          "action": "berlari",
-          "x": 0.65,
-          "y": 0.8,
-          "scale": 0.62,
-          "facing": "kiri"
-        }
-      ],
-      "objects": [
-        {
           "kind": "mountain",
           "layer": "far",
-          "x": 0.35,
-          "y": 0.55,
+          "x": 0.25,
+          "y": 0.65,
           "scale": 1.5,
           "action": "idle"
         },
         {
-          "kind": "horse",
+          "kind": "rock",
           "layer": "mid",
-          "x": 0.5,
-          "y": 0.82,
-          "scale": 1.1,
-          "action": "bob",
-          "flip": true
-        },
-        {
-          "kind": "spear",
-          "layer": "front",
-          "x": 0.25,
-          "y": 0.78,
+          "x": 0.78,
+          "y": 0.85,
           "scale": 0.9,
           "action": "idle"
         }
@@ -132,134 +61,6 @@
       "effects": [
         {
           "kind": "dust",
-          "count": 50,
-          "opacity": 0.65
-        }
-      ],
-      "camera": {
-        "preset": "panLeft",
-        "zoom": 1.1
-      },
-      "transition": "zoomBlur"
-    },
-    {
-      "id": 4,
-      "narration": "Tahun kedelapan Hijriah ia memeluk Islam di Madinah.",
-      "subtitle": "Syahadat di Madinah",
-      "visual": "Perjalanan ke Madinah",
-      "sceneType": "journey",
-      "map": {
-        "lat": 22.95,
-        "lon": 39.7,
-        "label": "Mekkah ke Madinah",
-        "zoom": 3,
-        "route": [
-          {
-            "lat": 21.4225,
-            "lon": 39.8262,
-            "label": "Mekkah"
-          },
-          {
-            "lat": 24.4672,
-            "lon": 39.6111,
-            "label": "Madinah"
-          }
-        ]
-      },
-      "characters": [
-        {
-          "who": "pria",
-          "action": "jalan",
-          "x": 0.52,
-          "y": 0.82,
-          "scale": 0.6,
-          "facing": "depan"
-        }
-      ],
-      "objects": [
-        {
-          "kind": "star",
-          "layer": "sky",
-          "x": 0.7,
-          "y": 0.2,
-          "scale": 1.0,
-          "action": "blink"
-        }
-      ],
-      "effects": [
-        {
-          "kind": "wind",
-          "count": 20,
-          "opacity": 0.3
-        }
-      ],
-      "camera": {
-        "preset": "slowZoomOut",
-        "zoom": 1.05
-      },
-      "transition": "wipe"
-    },
-    {
-      "id": 5,
-      "narration": "Rasulullah menjulukinya Saifullah, Pedang Allah yang Terhunus.",
-      "subtitle": "Gelar Saifullah",
-      "visual": "Pedang bercahaya emas",
-      "sceneType": "saifullahSeal",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "fireflies",
-          "count": 40,
-          "opacity": 0.8
-        }
-      ],
-      "camera": {
-        "preset": "pushIn",
-        "zoom": 1.12
-      },
-      "transition": "lightLeak"
-    },
-    {
-      "id": 6,
-      "narration": "Di Mu'tah ia menyelamatkan pasukan dengan taktik mundur cerdik.",
-      "subtitle": "Taktik Perang Mu'tah",
-      "visual": "Formasi mundur Mu'tah",
-      "sceneType": "hero",
-      "map": null,
-      "characters": [
-        {
-          "who": "pria",
-          "action": "bicara",
-          "x": 0.5,
-          "y": 0.82,
-          "scale": 0.65,
-          "facing": "depan"
-        }
-      ],
-      "objects": [
-        {
-          "kind": "banner",
-          "layer": "back",
-          "x": 0.22,
-          "y": 0.68,
-          "scale": 1.1,
-          "action": "sway",
-          "tint": "#d4af37"
-        },
-        {
-          "kind": "shield",
-          "layer": "mid",
-          "x": 0.75,
-          "y": 0.8,
-          "scale": 0.85,
-          "action": "idle"
-        }
-      ],
-      "effects": [
-        {
-          "kind": "smoke",
           "count": 30,
           "opacity": 0.45
         }
@@ -268,94 +69,41 @@
         "preset": "slowZoomIn",
         "zoom": 1.08
       },
-      "transition": "cameraMove"
+      "transition": "fadeBlack"
     },
     {
-      "id": 7,
-      "narration": "Ia menumpas nabi palsu pada Perang Riddah.",
-      "subtitle": "Perang Riddah",
-      "visual": "Medan perang Riddah",
-      "sceneType": "battle",
+      "id": 2,
+      "narration": "Hajar berlari bolak-balik mencari air di bukit.",
+      "subtitle": "Sai antara Safa Marwah",
+      "visual": "Berlari di bukit",
+      "sceneType": "saiHills",
       "map": null,
       "characters": [
         {
-          "who": "pria",
+          "who": "wanita",
           "action": "berlari",
-          "x": 0.48,
-          "y": 0.82,
-          "scale": 0.65,
+          "x": 0.5,
+          "y": 0.78,
+          "scale": 0.6,
           "facing": "kanan"
         }
       ],
       "objects": [
         {
-          "kind": "fire",
+          "kind": "hill",
           "layer": "back",
-          "x": 0.8,
-          "y": 0.78,
+          "x": 0.2,
+          "y": 0.75,
           "scale": 1.2,
-          "action": "flicker"
+          "action": "idle"
         },
         {
-          "kind": "flag",
-          "layer": "mid",
-          "x": 0.2,
-          "y": 0.72,
-          "scale": 1.0,
-          "action": "sway"
-        }
-      ],
-      "effects": [
-        {
-          "kind": "embers",
-          "count": 45,
-          "opacity": 0.7
-        }
-      ],
-      "camera": {
-        "preset": "tiltUp",
-        "zoom": 1.12
-      },
-      "transition": "zoomBlur"
-    },
-    {
-      "id": 8,
-      "narration": "Pasukannya melintasi gurun menuju Irak dan Syam.",
-      "subtitle": "Ekspedisi Irak-Syam",
-      "visual": "Peta ekspedisi Syam",
-      "sceneType": "journey",
-      "map": {
-        "lat": 31.5,
-        "lon": 40.5,
-        "label": "Arabia ke Irak & Syam",
-        "zoom": 3,
-        "route": [
-          {
-            "lat": 24.4672,
-            "lon": 39.6111,
-            "label": "Madinah"
-          },
-          {
-            "lat": 31.2653,
-            "lon": 45.284,
-            "label": "Irak"
-          },
-          {
-            "lat": 33.5138,
-            "lon": 36.2765,
-            "label": "Damaskus"
-          }
-        ]
-      },
-      "characters": [],
-      "objects": [
-        {
-          "kind": "cloud",
-          "layer": "sky",
-          "x": 0.3,
-          "y": 0.22,
+          "kind": "hill",
+          "layer": "back",
+          "x": 0.85,
+          "y": 0.75,
           "scale": 1.2,
-          "action": "float"
+          "action": "idle"
         }
       ],
       "effects": [
@@ -366,128 +114,243 @@
         }
       ],
       "camera": {
-        "preset": "panRight",
-        "zoom": 1.06
+        "preset": "panLeft"
       },
       "transition": "wipe"
     },
     {
-      "id": 9,
-      "narration": "Di Yarmuk ia menyatukan kavaleri mengalahkan pasukan besar.",
-      "subtitle": "Kemenangan Yarmuk",
-      "visual": "Manuver kavaleri Yarmuk",
-      "sceneType": "yarmukCharge",
+      "id": 3,
+      "narration": "Mata air Zamzam memancar deras dari tanah.",
+      "subtitle": "Pancaran air Zamzam",
+      "visual": "Sumber mata air",
+      "sceneType": "zamzamSpring",
       "map": null,
-      "characters": [],
-      "objects": [],
+      "characters": [
+        {
+          "who": "wanita",
+          "action": "diam",
+          "x": 0.26,
+          "y": 0.8,
+          "scale": 0.55,
+          "facing": "kanan"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "well",
+          "layer": "mid",
+          "x": 0.55,
+          "y": 0.82,
+          "scale": 1.0,
+          "action": "idle"
+        },
+        {
+          "kind": "palm",
+          "layer": "back",
+          "x": 0.85,
+          "y": 0.76,
+          "scale": 1.1,
+          "action": "sway"
+        }
+      ],
       "effects": [
         {
-          "kind": "dust",
-          "count": 55,
-          "opacity": 0.7
+          "kind": "spark",
+          "count": 28,
+          "opacity": 0.6
         }
       ],
       "camera": {
-        "preset": "slowZoomIn",
+        "preset": "pushIn",
         "zoom": 1.15
       },
-      "transition": "cut"
+      "transition": "lightLeak"
     },
     {
-      "id": 10,
-      "narration": "Ia tetap taat meski dicopot dari jabatan panglima.",
-      "subtitle": "Taat tanpa pamrih",
-      "visual": "Musyawarah penuh hormat",
+      "id": 4,
+      "narration": "Ibrahim kembali dan bertemu Ismail yang tumbuh dewasa.",
+      "subtitle": "Pertemuan ayah anak",
+      "visual": "Pelukan di lembah",
       "sceneType": "council",
       "map": null,
       "characters": [
         {
           "who": "pria",
-          "action": "duduk",
-          "x": 0.35,
-          "y": 0.8,
-          "scale": 0.58,
-          "facing": "depan"
+          "action": "bicara",
+          "x": 0.38,
+          "y": 0.82,
+          "scale": 0.62,
+          "facing": "kanan"
         },
         {
           "who": "pria",
           "action": "bicara",
-          "x": 0.65,
-          "y": 0.8,
+          "x": 0.62,
+          "y": 0.82,
           "scale": 0.58,
-          "facing": "depan"
+          "facing": "kiri"
         }
       ],
       "objects": [
         {
-          "kind": "lamp",
-          "layer": "mid",
-          "x": 0.5,
-          "y": 0.55,
+          "kind": "palm",
+          "layer": "back",
+          "x": 0.18,
+          "y": 0.78,
+          "scale": 1.0,
+          "action": "sway"
+        },
+        {
+          "kind": "tent",
+          "layer": "back",
+          "x": 0.82,
+          "y": 0.78,
           "scale": 0.9,
-          "action": "flicker"
+          "action": "idle"
         }
       ],
       "effects": [
         {
-          "kind": "fog",
-          "count": 15,
-          "opacity": 0.25
+          "kind": "dust",
+          "count": 20,
+          "opacity": 0.3
         }
       ],
       "camera": {
-        "preset": "slowZoomOut",
-        "zoom": 1.04
+        "preset": "static"
       },
       "transition": "crossfade"
     },
     {
-      "id": 11,
-      "narration": "Ia wafat di ranjang, tubuhnya penuh bekas luka.",
-      "subtitle": "Wafat penuh kehormatan",
-      "visual": "Kenangan sang panglima",
-      "sceneType": "funeral",
+      "id": 5,
+      "narration": "Keduanya menyusun batu fondasi Baitullah bersama.",
+      "subtitle": "Menyusun batu fondasi",
+      "visual": "Pembangunan fondasi",
+      "sceneType": "candiBuild",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "jalan",
+          "x": 0.25,
+          "y": 0.84,
+          "scale": 0.6,
+          "facing": "kanan"
+        },
+        {
+          "who": "pria",
+          "action": "jalan",
+          "x": 0.75,
+          "y": 0.84,
+          "scale": 0.58,
+          "facing": "kiri"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "rock",
+          "layer": "mid",
+          "x": 0.42,
+          "y": 0.86,
+          "scale": 0.8,
+          "action": "idle"
+        },
+        {
+          "kind": "ladder",
+          "layer": "back",
+          "x": 0.62,
+          "y": 0.82,
+          "scale": 0.9,
+          "action": "idle"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 26,
+          "opacity": 0.4
+        }
+      ],
+      "camera": {
+        "preset": "tiltUp"
+      },
+      "transition": "cameraMove"
+    },
+    {
+      "id": 6,
+      "narration": "Hajarul Aswad diletakkan di sudut bangunan suci.",
+      "subtitle": "Peletakan Hajarul Aswad",
+      "visual": "Batu hitam di sudut",
+      "sceneType": "kaabaBuild",
       "map": null,
       "characters": [
         {
           "who": "pria",
           "action": "diam",
-          "x": 0.5,
-          "y": 0.82,
-          "scale": 0.58,
-          "facing": "depan"
+          "x": 0.22,
+          "y": 0.85,
+          "scale": 0.56,
+          "facing": "kanan"
         }
       ],
       "objects": [
         {
-          "kind": "moon",
+          "kind": "star",
           "layer": "sky",
-          "x": 0.78,
-          "y": 0.2,
-          "scale": 1.15,
-          "action": "pulse"
-        },
-        {
-          "kind": "candle",
-          "layer": "front",
-          "x": 0.25,
-          "y": 0.84,
-          "scale": 0.85,
-          "action": "flicker"
+          "x": 0.5,
+          "y": 0.16,
+          "scale": 1.3,
+          "action": "blink"
         }
       ],
       "effects": [
         {
-          "kind": "smoke",
-          "count": 20,
-          "opacity": 0.35
+          "kind": "spark",
+          "count": 32,
+          "opacity": 0.65
         }
       ],
       "camera": {
-        "preset": "tiltDown",
-        "zoom": 1.05
+        "preset": "pushIn",
+        "zoom": 1.12
       },
-      "transition": "fadeBlack"
+      "transition": "maskReveal"
+    },
+    {
+      "id": 7,
+      "narration": "Ka'bah berdiri kokoh sebagai kiblat umat manusia.",
+      "subtitle": "Kiblat seluruh dunia",
+      "visual": "Ka'bah bercahaya",
+      "sceneType": "kaabaBuild",
+      "map": {
+        "lat": 21.4225,
+        "lon": 39.8262,
+        "label": "Ka'bah, Mekkah",
+        "zoom": 4
+      },
+      "characters": [],
+      "objects": [
+        {
+          "kind": "moon",
+          "layer": "sky",
+          "x": 0.8,
+          "y": 0.18,
+          "scale": 1.0,
+          "action": "pulse"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "fireflies",
+          "count": 35,
+          "opacity": 0.5
+        }
+      ],
+      "camera": {
+        "preset": "pullOut",
+        "zoom": 1.0
+      },
+      "transition": "lightLeak"
     }
   ]
 }

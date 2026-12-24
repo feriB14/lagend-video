@@ -40,6 +40,9 @@ import { UkiranSumpahSetiaScene } from "./UkiranSumpahSetiaScene";
 import { SaifullahSealScene } from "./SaifullahSealScene";
 import { SwordDuelScene } from "./SwordDuelScene";
 import { YarmukChargeScene } from "./YarmukChargeScene";
+import { KaabaBuildScene } from "./KaabaBuildScene";
+import { SaiHillsScene } from "./SaiHillsScene";
+import { ZamzamSpringScene } from "./ZamzamSpringScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -80,6 +83,9 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   saifullahSeal: SaifullahSealScene,
   swordDuel: SwordDuelScene,
   yarmukCharge: YarmukChargeScene,
+  kaabaBuild: KaabaBuildScene,
+  saiHills: SaiHillsScene,
+  zamzamSpring: ZamzamSpringScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };
