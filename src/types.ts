@@ -13,6 +13,16 @@ export type SceneType =
   | "kancilSneak"
   | "kancilTrapped"
   | "trapSetup"
+  | "curseVow"
+  | "kediriDisaster"
+  | "keludAshPlume"
+  | "keludEruption"
+  | "lembuBuried"
+  | "lembuCurse"
+  | "mahesaEscape"
+  | "quakeRuin"
+  | "rockAvalanche"
+  | "wellCollapse"
 ;
 
 export type MapPoint = { lat: number; lon: number; label?: string };

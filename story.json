@@ -1,73 +1,87 @@
 {
-  "title": "Kancil dan Ladang Timun",
-  "cta": "Ikuti terus kisah rakyat nusantara dan bagikan ke temanmu.",
+  "title": "Kutukan Lembu Suro Lengkap",
+  "cta": "Wariskan cerita rakyat Jawa Timur ini agar makna janji tetap hidup.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Di tepi hutan rimbun, Pak Tani merawat ladang timun hijau yang segar.",
-      "subtitle": "Ladang timun Pak Tani",
-      "visual": "Kebun pagi hari",
-      "sceneType": "village",
+      "narration": "Mahesa Suro melompat cepat keluar dari jurang saat dinding tanah mulai retak.",
+      "subtitle": "Pelarian di tepi jurang",
+      "visual": "Aksi lompatan Mahesa",
+      "sceneType": "mahesaEscape",
       "map": null,
-      "characters": [
-        {
-          "who": "pria",
-          "action": "jalan",
-          "x": 0.45,
-          "y": 0.82,
-          "scale": 0.55,
-          "facing": "kanan",
-          "shirt": "#8B5A2B",
-          "hair": "#2B2118",
-          "skin": "#C68642"
-        }
-      ],
-      "objects": [
-        {
-          "kind": "sun",
-          "layer": "sky",
-          "x": 0.82,
-          "y": 0.16,
-          "scale": 1.1,
-          "action": "pulse",
-          "tint": "#F5C451"
-        },
-        {
-          "kind": "hut",
-          "layer": "back",
-          "x": 0.2,
-          "y": 0.66,
-          "scale": 0.95,
-          "action": "idle"
-        },
-        {
-          "kind": "fence",
-          "layer": "mid",
-          "x": 0.68,
-          "y": 0.78,
-          "scale": 1.1,
-          "action": "idle"
-        },
-        {
-          "kind": "bucket",
-          "layer": "front",
-          "x": 0.56,
-          "y": 0.84,
-          "scale": 0.55,
-          "action": "idle"
-        }
-      ],
+      "characters": [],
+      "objects": [],
       "effects": [
         {
           "kind": "dust",
-          "count": 24,
-          "opacity": 0.45,
-          "area": [
-            0.1,
-            0.4,
-            0.9,
-            0.85
-          ]
+          "count": 40,
+          "opacity": 0.65
+        }
+      ],
+      "camera": {
+        "preset": "panRight",
+        "zoom": 1.06
+      },
+      "transition": "zoomBlur"
+    },
+    {
+      "id": 2,
+      "narration": "Batu-batu besar berjatuhan mengejar langkahnya sementara debu tebal mengepul di udara.",
+      "subtitle": "Runtuhan mengejar langkah",
+      "visual": "Longsoran batu tajam",
+      "sceneType": "rockAvalanche",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 50,
+          "opacity": 0.75
+        }
+      ],
+      "camera": {
+        "preset": "pushIn",
+        "zoom": 1.08
+      },
+      "transition": "cameraMove"
+    },
+    {
+      "id": 3,
+      "narration": "Di dasar sumur, Lembu Suro menyadari pengkhianatan yang menutup jalan keluarnya.",
+      "subtitle": "Pengkhianatan di dasar sumur",
+      "visual": "Sumur yang tertutup",
+      "sceneType": "lembuBuried",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 45,
+          "opacity": 0.7
+        }
+      ],
+      "camera": {
+        "preset": "tiltDown",
+        "zoom": 1.1
+      },
+      "transition": "fadeBlack"
+    },
+    {
+      "id": 4,
+      "narration": "Lapisan tanah menimbun tubuhnya perlahan, menyisakan gema napas di kegelapan.",
+      "subtitle": "Tertimbun tanah perlahan",
+      "visual": "Penimbunan bertahap",
+      "sceneType": "wellCollapse",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 35,
+          "opacity": 0.6
         }
       ],
       "camera": {
@@ -77,147 +91,335 @@
       "transition": "crossfade"
     },
     {
-      "id": 2,
-      "narration": "Kancil mengintip dari balik semak, lalu melompat masuk mengincar timun manis.",
-      "subtitle": "Kancil menyelinap masuk",
-      "visual": "Aksi kancil mencuri",
-      "sceneType": "kancilSneak",
+      "id": 5,
+      "narration": "Amarahnya meledak menjadi aura merah menyala yang mengguncang dinding batu.",
+      "subtitle": "Amarah membara di gelap",
+      "visual": "Ledakan amarah gaib",
+      "sceneType": "lembuCurse",
       "map": null,
       "characters": [],
       "objects": [],
-      "effects": [],
+      "effects": [
+        {
+          "kind": "embers",
+          "count": 50,
+          "opacity": 0.85
+        }
+      ],
       "camera": {
         "preset": "pushIn",
-        "zoom": 1.1
+        "zoom": 1.12
+      },
+      "transition": "lightLeak"
+    },
+    {
+      "id": 6,
+      "narration": "Ia bersumpah bahwa seluruh wilayah Kerajaan Kediri akan menanggung balasan setimpal.",
+      "subtitle": "Sumpah balasan Kediri",
+      "visual": "Ritual sumpah kutukan",
+      "sceneType": "curseVow",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "embers",
+          "count": 40,
+          "opacity": 0.8
+        },
+        {
+          "kind": "smoke",
+          "count": 25,
+          "opacity": 0.5
+        }
+      ],
+      "camera": {
+        "preset": "static",
+        "zoom": 1.05
       },
       "transition": "maskReveal"
     },
     {
-      "id": 3,
-      "narration": "Keesokan paginya, Pak Tani terkejut melihat jejak kaki dan timun hilang.",
-      "subtitle": "Jejak di ladang",
-      "visual": "Pak Tani curiga",
-      "sceneType": "farmerDiscover",
+      "id": 7,
+      "narration": "Gunung-gunung akan meletus hebat, memuntahkan lahar panas ke lembah-lembah subur.",
+      "subtitle": "Lahar membanjiri lembah",
+      "visual": "Letusan gunung berapi",
+      "sceneType": "kediriDisaster",
       "map": null,
       "characters": [],
       "objects": [],
-      "effects": [],
+      "effects": [
+        {
+          "kind": "smoke",
+          "count": 45,
+          "opacity": 0.7
+        },
+        {
+          "kind": "embers",
+          "count": 55,
+          "opacity": 0.9
+        }
+      ],
       "camera": {
-        "preset": "panRight",
-        "zoom": 1.05
+        "preset": "pullOut",
+        "zoom": 1.06
       },
-      "transition": "cameraMove"
+      "transition": "zoomBlur"
     },
     {
-      "id": 4,
-      "narration": "Pak Tani memasang orang-orangan sawah bergetah di tengah barisan timun.",
-      "subtitle": "Jebakan getah dipasang",
-      "visual": "Patung getah siap",
-      "sceneType": "trapSetup",
+      "id": 8,
+      "narration": "Tanah berguncang keras, meruntuhkan bangunan dan mengubah ketenangan negeri menjadi kepanikan.",
+      "subtitle": "Gempa menghancurkan negeri",
+      "visual": "Guncangan bumi Kediri",
+      "sceneType": "quakeRuin",
       "map": null,
       "characters": [],
       "objects": [],
-      "effects": [],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 55,
+          "opacity": 0.8
+        },
+        {
+          "kind": "smoke",
+          "count": 30,
+          "opacity": 0.6
+        }
+      ],
       "camera": {
-        "preset": "tiltDown",
-        "zoom": 1.08
-      },
-      "transition": "wipe"
-    },
-    {
-      "id": 5,
-      "narration": "Malam tiba, Kancil menantang patung itu hingga kakinya menempel erat.",
-      "subtitle": "Terjebak patung getah",
-      "visual": "Kancil menempel getah",
-      "sceneType": "kancilTrapped",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [],
-      "camera": {
-        "preset": "pushIn",
-        "zoom": 1.14
+        "preset": "cameraMove",
+        "zoom": 1.07
       },
       "transition": "cut"
     },
     {
-      "id": 6,
-      "narration": "Pak Tani mengurung Kancil di kandang bambu, namun Kancil memutar otak.",
-      "subtitle": "Terkurung di kandang",
-      "visual": "Kancil merencanakan tipu",
-      "sceneType": "cageEscape",
+      "id": 9,
+      "narration": "Konon, kutukan dahsyat itu diabadikan dalam letusan bersejarah Gunung Kelud.",
+      "subtitle": "Jejak Gunung Kelud",
+      "visual": "Peta Gunung Kelud",
+      "sceneType": "keludEruption",
+      "map": {
+        "lat": -7.93,
+        "lon": 112.308,
+        "label": "Gunung Kelud",
+        "zoom": 3
+      },
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "smoke",
+          "count": 35,
+          "opacity": 0.6
+        }
+      ],
+      "camera": {
+        "preset": "tiltUp",
+        "zoom": 1.06
+      },
+      "transition": "wipe"
+    },
+    {
+      "id": 10,
+      "narration": "Awan abu membumbung tinggi, menandai batas antara mitos dan realitas alam.",
+      "subtitle": "Kolom abu di angkasa",
+      "visual": "Kawah Kelud menyala",
+      "sceneType": "keludAshPlume",
       "map": null,
       "characters": [],
       "objects": [],
-      "effects": [],
+      "effects": [
+        {
+          "kind": "smoke",
+          "count": 40,
+          "opacity": 0.65
+        },
+        {
+          "kind": "embers",
+          "count": 25,
+          "opacity": 0.55
+        }
+      ],
       "camera": {
-        "preset": "pullOut",
-        "zoom": 1.05
+        "preset": "slowZoomOut",
+        "zoom": 1.04
       },
-      "transition": "fadeBlack"
+      "transition": "crossfade"
     },
     {
-      "id": 7,
-      "narration": "Kancil melarikan diri ke hutan, berjanji tidak lagi mencuri tanpa izin.",
-      "subtitle": "Pelajaran di hutan",
-      "visual": "Hutan senja damai",
-      "sceneType": "forest",
+      "id": 11,
+      "narration": "Hingga kini, kisah Lembu Suro terus hidup di Jawa Timur.",
+      "subtitle": "Legenda di Jawa Timur",
+      "visual": "Pegunungan berkabut",
+      "sceneType": "mountain",
+      "map": null,
+      "characters": [],
+      "objects": [
+        {
+          "kind": "cloud",
+          "layer": "sky",
+          "x": 0.22,
+          "y": 0.2,
+          "scale": 1.25,
+          "action": "float"
+        },
+        {
+          "kind": "cloud",
+          "layer": "sky",
+          "x": 0.78,
+          "y": 0.28,
+          "scale": 1.1,
+          "action": "float"
+        },
+        {
+          "kind": "bird",
+          "layer": "far",
+          "x": 0.5,
+          "y": 0.26,
+          "scale": 0.85,
+          "action": "fly"
+        },
+        {
+          "kind": "tree",
+          "layer": "front",
+          "x": 0.14,
+          "y": 0.88,
+          "scale": 1.15,
+          "action": "sway"
+        },
+        {
+          "kind": "tree",
+          "layer": "front",
+          "x": 0.86,
+          "y": 0.9,
+          "scale": 1.2,
+          "action": "sway"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "fog",
+          "count": 25,
+          "opacity": 0.4
+        }
+      ],
+      "camera": {
+        "preset": "panLeft",
+        "zoom": 1.03
+      },
+      "transition": "crossfade"
+    },
+    {
+      "id": 12,
+      "narration": "Generasi demi generasi menuturkannya di sekitar api unggun dan balai desa.",
+      "subtitle": "Tuturan lintas generasi",
+      "visual": "Kampung di kaki gunung",
+      "sceneType": "village",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "bicara",
+          "x": 0.35,
+          "y": 0.82,
+          "scale": 0.55,
+          "facing": "depan"
+        },
+        {
+          "who": "anakLaki",
+          "action": "duduk",
+          "x": 0.62,
+          "y": 0.84,
+          "scale": 0.48,
+          "facing": "kiri"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "campfire",
+          "layer": "mid",
+          "x": 0.5,
+          "y": 0.86,
+          "scale": 1.1,
+          "action": "flicker"
+        },
+        {
+          "kind": "hut",
+          "layer": "back",
+          "x": 0.2,
+          "y": 0.72,
+          "scale": 1.0,
+          "action": "idle"
+        },
+        {
+          "kind": "tree",
+          "layer": "front",
+          "x": 0.9,
+          "y": 0.88,
+          "scale": 1.1,
+          "action": "sway"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "embers",
+          "count": 20,
+          "opacity": 0.5
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomIn",
+        "zoom": 1.04
+      },
+      "transition": "crossfade"
+    },
+    {
+      "id": 13,
+      "narration": "Apakah sekadar legenda, atau pengingat tentang janji dan pengkhianatan?",
+      "subtitle": "Cermin janji manusia",
+      "visual": "Pura sunyi malam",
+      "sceneType": "temple",
       "map": null,
       "characters": [],
       "objects": [
         {
           "kind": "moon",
           "layer": "sky",
-          "x": 0.78,
-          "y": 0.18,
-          "scale": 1.0,
-          "action": "pulse",
-          "tint": "#F5C451"
+          "x": 0.5,
+          "y": 0.22,
+          "scale": 1.35,
+          "action": "pulse"
         },
         {
-          "kind": "tree",
-          "layer": "far",
-          "x": 0.18,
-          "y": 0.72,
-          "scale": 1.4,
-          "action": "sway"
-        },
-        {
-          "kind": "bamboo",
+          "kind": "torch",
           "layer": "mid",
-          "x": 0.85,
-          "y": 0.78,
-          "scale": 1.25,
-          "action": "sway"
+          "x": 0.26,
+          "y": 0.82,
+          "scale": 1.05,
+          "action": "flicker"
         },
         {
-          "kind": "firefly",
-          "layer": "front",
-          "x": 0.42,
-          "y": 0.62,
-          "scale": 0.8,
-          "action": "float",
-          "tint": "#F5C451"
+          "kind": "torch",
+          "layer": "mid",
+          "x": 0.74,
+          "y": 0.82,
+          "scale": 1.05,
+          "action": "flicker"
         }
       ],
       "effects": [
         {
           "kind": "fireflies",
-          "count": 36,
-          "opacity": 0.85,
-          "area": [
-            0.05,
-            0.25,
-            0.95,
-            0.85
-          ]
+          "count": 30,
+          "opacity": 0.7
         }
       ],
       "camera": {
-        "preset": "slowZoomOut",
-        "zoom": 1.02
+        "preset": "slowZoomIn",
+        "zoom": 1.05
       },
-      "transition": "lightLeak"
+      "transition": "fadeBlack"
     }
   ]
 }

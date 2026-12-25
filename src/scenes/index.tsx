@@ -50,6 +50,16 @@ import { ForestScene } from "./ForestScene";
 import { KancilSneakScene } from "./KancilSneakScene";
 import { KancilTrappedScene } from "./KancilTrappedScene";
 import { TrapSetupScene } from "./TrapSetupScene";
+import { CurseVowScene } from "./CurseVowScene";
+import { KediriDisasterScene } from "./KediriDisasterScene";
+import { KeludAshPlumeScene } from "./KeludAshPlumeScene";
+import { KeludEruptionScene } from "./KeludEruptionScene";
+import { LembuBuriedScene } from "./LembuBuriedScene";
+import { LembuCurseScene } from "./LembuCurseScene";
+import { MahesaEscapeScene } from "./MahesaEscapeScene";
+import { QuakeRuinScene } from "./QuakeRuinScene";
+import { RockAvalancheScene } from "./RockAvalancheScene";
+import { WellCollapseScene } from "./WellCollapseScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -100,6 +110,16 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   kancilSneak: KancilSneakScene,
   kancilTrapped: KancilTrappedScene,
   trapSetup: TrapSetupScene,
+  curseVow: CurseVowScene,
+  kediriDisaster: KediriDisasterScene,
+  keludAshPlume: KeludAshPlumeScene,
+  keludEruption: KeludEruptionScene,
+  lembuBuried: LembuBuriedScene,
+  lembuCurse: LembuCurseScene,
+  mahesaEscape: MahesaEscapeScene,
+  quakeRuin: QuakeRuinScene,
+  rockAvalanche: RockAvalancheScene,
+  wellCollapse: WellCollapseScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };
