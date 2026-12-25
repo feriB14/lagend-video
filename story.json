@@ -1,15 +1,223 @@
 {
-  "title": "Uji Pencuri Dikejar",
-  "cta": "Ikuti untuk cerita lainnya.",
+  "title": "Kancil dan Ladang Timun",
+  "cta": "Ikuti terus kisah rakyat nusantara dan bagikan ke temanmu.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Pencuri membawa emas dikejar warga.",
-      "subtitle": "Dikejar warga",
-      "visual": "Pencuri dikejar",
-      "sceneType": "pencuriDikejar",
-      "camera": { "preset": "slowZoomIn" },
-      "transition": null
+      "narration": "Di tepi hutan rimbun, Pak Tani merawat ladang timun hijau yang segar.",
+      "subtitle": "Ladang timun Pak Tani",
+      "visual": "Kebun pagi hari",
+      "sceneType": "village",
+      "map": null,
+      "characters": [
+        {
+          "who": "pria",
+          "action": "jalan",
+          "x": 0.45,
+          "y": 0.82,
+          "scale": 0.55,
+          "facing": "kanan",
+          "shirt": "#8B5A2B",
+          "hair": "#2B2118",
+          "skin": "#C68642"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "sun",
+          "layer": "sky",
+          "x": 0.82,
+          "y": 0.16,
+          "scale": 1.1,
+          "action": "pulse",
+          "tint": "#F5C451"
+        },
+        {
+          "kind": "hut",
+          "layer": "back",
+          "x": 0.2,
+          "y": 0.66,
+          "scale": 0.95,
+          "action": "idle"
+        },
+        {
+          "kind": "fence",
+          "layer": "mid",
+          "x": 0.68,
+          "y": 0.78,
+          "scale": 1.1,
+          "action": "idle"
+        },
+        {
+          "kind": "bucket",
+          "layer": "front",
+          "x": 0.56,
+          "y": 0.84,
+          "scale": 0.55,
+          "action": "idle"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "dust",
+          "count": 24,
+          "opacity": 0.45,
+          "area": [
+            0.1,
+            0.4,
+            0.9,
+            0.85
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomIn",
+        "zoom": 1.06
+      },
+      "transition": "crossfade"
+    },
+    {
+      "id": 2,
+      "narration": "Kancil mengintip dari balik semak, lalu melompat masuk mengincar timun manis.",
+      "subtitle": "Kancil menyelinap masuk",
+      "visual": "Aksi kancil mencuri",
+      "sceneType": "kancilSneak",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [],
+      "camera": {
+        "preset": "pushIn",
+        "zoom": 1.1
+      },
+      "transition": "maskReveal"
+    },
+    {
+      "id": 3,
+      "narration": "Keesokan paginya, Pak Tani terkejut melihat jejak kaki dan timun hilang.",
+      "subtitle": "Jejak di ladang",
+      "visual": "Pak Tani curiga",
+      "sceneType": "farmerDiscover",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [],
+      "camera": {
+        "preset": "panRight",
+        "zoom": 1.05
+      },
+      "transition": "cameraMove"
+    },
+    {
+      "id": 4,
+      "narration": "Pak Tani memasang orang-orangan sawah bergetah di tengah barisan timun.",
+      "subtitle": "Jebakan getah dipasang",
+      "visual": "Patung getah siap",
+      "sceneType": "trapSetup",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [],
+      "camera": {
+        "preset": "tiltDown",
+        "zoom": 1.08
+      },
+      "transition": "wipe"
+    },
+    {
+      "id": 5,
+      "narration": "Malam tiba, Kancil menantang patung itu hingga kakinya menempel erat.",
+      "subtitle": "Terjebak patung getah",
+      "visual": "Kancil menempel getah",
+      "sceneType": "kancilTrapped",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [],
+      "camera": {
+        "preset": "pushIn",
+        "zoom": 1.14
+      },
+      "transition": "cut"
+    },
+    {
+      "id": 6,
+      "narration": "Pak Tani mengurung Kancil di kandang bambu, namun Kancil memutar otak.",
+      "subtitle": "Terkurung di kandang",
+      "visual": "Kancil merencanakan tipu",
+      "sceneType": "cageEscape",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [],
+      "camera": {
+        "preset": "pullOut",
+        "zoom": 1.05
+      },
+      "transition": "fadeBlack"
+    },
+    {
+      "id": 7,
+      "narration": "Kancil melarikan diri ke hutan, berjanji tidak lagi mencuri tanpa izin.",
+      "subtitle": "Pelajaran di hutan",
+      "visual": "Hutan senja damai",
+      "sceneType": "forest",
+      "map": null,
+      "characters": [],
+      "objects": [
+        {
+          "kind": "moon",
+          "layer": "sky",
+          "x": 0.78,
+          "y": 0.18,
+          "scale": 1.0,
+          "action": "pulse",
+          "tint": "#F5C451"
+        },
+        {
+          "kind": "tree",
+          "layer": "far",
+          "x": 0.18,
+          "y": 0.72,
+          "scale": 1.4,
+          "action": "sway"
+        },
+        {
+          "kind": "bamboo",
+          "layer": "mid",
+          "x": 0.85,
+          "y": 0.78,
+          "scale": 1.25,
+          "action": "sway"
+        },
+        {
+          "kind": "firefly",
+          "layer": "front",
+          "x": 0.42,
+          "y": 0.62,
+          "scale": 0.8,
+          "action": "float",
+          "tint": "#F5C451"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "fireflies",
+          "count": 36,
+          "opacity": 0.85,
+          "area": [
+            0.05,
+            0.25,
+            0.95,
+            0.85
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "slowZoomOut",
+        "zoom": 1.02
+      },
+      "transition": "lightLeak"
     }
   ]
 }

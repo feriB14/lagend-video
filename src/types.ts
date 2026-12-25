@@ -7,6 +7,12 @@ export type SceneType =
   | "saiHills"
   | "zamzamSpring"
   | "pencuriDikejar"
+  | "cageEscape"
+  | "farmerDiscover"
+  | "forest"
+  | "kancilSneak"
+  | "kancilTrapped"
+  | "trapSetup"
 ;
 
 export type MapPoint = { lat: number; lon: number; label?: string };

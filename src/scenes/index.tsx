@@ -44,6 +44,12 @@ import { KaabaBuildScene } from "./KaabaBuildScene";
 import { SaiHillsScene } from "./SaiHillsScene";
 import { ZamzamSpringScene } from "./ZamzamSpringScene";
 import { PencuriDikejarScene } from "./PencuriDikejarScene";
+import { CageEscapeScene } from "./CageEscapeScene";
+import { FarmerDiscoverScene } from "./FarmerDiscoverScene";
+import { ForestScene } from "./ForestScene";
+import { KancilSneakScene } from "./KancilSneakScene";
+import { KancilTrappedScene } from "./KancilTrappedScene";
+import { TrapSetupScene } from "./TrapSetupScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -88,6 +94,12 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   saiHills: SaiHillsScene,
   zamzamSpring: ZamzamSpringScene,
   pencuriDikejar: PencuriDikejarScene,
+  cageEscape: CageEscapeScene,
+  farmerDiscover: FarmerDiscoverScene,
+  forest: ForestScene,
+  kancilSneak: KancilSneakScene,
+  kancilTrapped: KancilTrappedScene,
+  trapSetup: TrapSetupScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };
