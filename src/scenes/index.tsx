@@ -60,6 +60,12 @@ import { MahesaEscapeScene } from "./MahesaEscapeScene";
 import { QuakeRuinScene } from "./QuakeRuinScene";
 import { RockAvalancheScene } from "./RockAvalancheScene";
 import { WellCollapseScene } from "./WellCollapseScene";
+import { AllAroundWorkloadScene } from "./AllAroundWorkloadScene";
+import { CoworkerBanterScene } from "./CoworkerBanterScene";
+import { IronyScaleScene } from "./IronyScaleScene";
+import { MorningCommuteScene } from "./MorningCommuteScene";
+import { OvertimeExcuseScene } from "./OvertimeExcuseScene";
+import { WaBarrageScene } from "./WaBarrageScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -120,6 +126,12 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   quakeRuin: QuakeRuinScene,
   rockAvalanche: RockAvalancheScene,
   wellCollapse: WellCollapseScene,
+  allAroundWorkload: AllAroundWorkloadScene,
+  coworkerBanter: CoworkerBanterScene,
+  ironyScale: IronyScaleScene,
+  morningCommute: MorningCommuteScene,
+  overtimeExcuse: OvertimeExcuseScene,
+  waBarrage: WaBarrageScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };

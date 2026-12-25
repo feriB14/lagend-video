@@ -23,6 +23,12 @@ export type SceneType =
   | "quakeRuin"
   | "rockAvalanche"
   | "wellCollapse"
+  | "allAroundWorkload"
+  | "coworkerBanter"
+  | "ironyScale"
+  | "morningCommute"
+  | "overtimeExcuse"
+  | "waBarrage"
 ;
 
 export type MapPoint = { lat: number; lon: number; label?: string };

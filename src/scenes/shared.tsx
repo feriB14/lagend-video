@@ -50,14 +50,15 @@ export const Birds: React.FC<{ y: number }> = ({ y }) => {
   );
 };
 
-type KenBurnsPreset =
+export type KenBurnsPreset =
   | "slowZoomIn" | "slowZoomOut" | "panLeft" | "panRight"
   | "tiltUp" | "tiltDown" | "pushIn" | "pullOut" | "static";
 
-export const KenBurns: React.FC<{ children: React.ReactNode; preset?: KenBurnsPreset }> = ({
-  children,
-  preset = "slowZoomIn",
-}) => {
+export const KenBurns: React.FC<{
+  children: React.ReactNode;
+  preset?: KenBurnsPreset;
+  zoom?: number;
+}> = ({ children, preset = "slowZoomIn", zoom }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = Math.max(0, Math.min(1, frame / Math.max(1, durationInFrames - 1)));
@@ -80,6 +81,15 @@ export const KenBurns: React.FC<{ children: React.ReactNode; preset?: KenBurnsPr
     default: break;
   }
 
+  if (typeof zoom === "number" && zoom > 0) {
+    // gunakan zoom sebagai target akhir; mulai sedikit lebih dekat/jauh sesuai preset
+    if (preset === "slowZoomOut" || preset === "pullOut") {
+      scale = zoom * (1.12 - e * 0.12);
+    } else {
+      scale = zoom * (1 + e * 0.06);
+    }
+  }
+
   return (
     <AbsoluteFill style={{ transform: `translate(${tx}px, ${ty}px) scale(${scale})`, transformOrigin: "50% 50%" }}>
       {children}
@@ -87,7 +97,6 @@ export const KenBurns: React.FC<{ children: React.ReactNode; preset?: KenBurnsPr
   );
 };
 
-// Faktor geser tiap layer untuk parallax
 export const LAYER_PARALLAX: Record<string, number> = {
   sky: 0.15,
   far: 0.3,

@@ -1,321 +1,155 @@
 {
-  "title": "Kutukan Lembu Suro Lengkap",
-  "cta": "Wariskan cerita rakyat Jawa Timur ini agar makna janji tetap hidup.",
+  "title": "Gaji UMR Tuntutan Sultan",
+  "cta": "Bagikan kisah ini dan tuntut hakmu dengan tegas.",
   "scenes": [
     {
       "id": 1,
-      "narration": "Mahesa Suro melompat cepat keluar dari jurang saat dinding tanah mulai retak.",
-      "subtitle": "Pelarian di tepi jurang",
-      "visual": "Aksi lompatan Mahesa",
-      "sceneType": "mahesaEscape",
+      "narration": "Setiap pagi Budi berangkat kerja dengan harapan kecil agar hari ini aman.",
+      "subtitle": "Berangkat penuh harap",
+      "visual": "Budi jalan pagi",
+      "sceneType": "morningCommute",
       "map": null,
-      "characters": [],
-      "objects": [],
+      "characters": [
+        {
+          "who": "pria",
+          "action": "jalan",
+          "x": 0.35,
+          "y": 0.82,
+          "scale": 0.6,
+          "facing": "kanan",
+          "shirt": "#3b6e8c",
+          "hair": "#1f242d",
+          "skin": "#d6a17c"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "sun",
+          "layer": "sky",
+          "x": 0.82,
+          "y": 0.2,
+          "scale": 0.9,
+          "action": "rise"
+        },
+        {
+          "kind": "cloud",
+          "layer": "far",
+          "x": 0.25,
+          "y": 0.25,
+          "scale": 1.1,
+          "action": "float"
+        }
+      ],
       "effects": [
         {
           "kind": "dust",
-          "count": 40,
-          "opacity": 0.65
+          "count": 24,
+          "opacity": 0.45,
+          "area": [
+            0.1,
+            0.72,
+            0.8,
+            0.9
+          ]
         }
       ],
       "camera": {
         "preset": "panRight",
-        "zoom": 1.06
+        "zoom": 1.05
       },
-      "transition": "zoomBlur"
+      "transition": "lightLeak"
     },
     {
       "id": 2,
-      "narration": "Batu-batu besar berjatuhan mengejar langkahnya sementara debu tebal mengepul di udara.",
-      "subtitle": "Runtuhan mengejar langkah",
-      "visual": "Longsoran batu tajam",
-      "sceneType": "rockAvalanche",
+      "narration": "Belum sampai kantor, pesan WhatsApp atasan sudah berdatangan bertubi-tubi tanpa jeda.",
+      "subtitle": "Pesan beruntun pagi",
+      "visual": "Notifikasi menyerbu",
+      "sceneType": "waBarrage",
       "map": null,
       "characters": [],
       "objects": [],
       "effects": [
         {
-          "kind": "dust",
-          "count": 50,
-          "opacity": 0.75
-        }
-      ],
-      "camera": {
-        "preset": "pushIn",
-        "zoom": 1.08
-      },
-      "transition": "cameraMove"
-    },
-    {
-      "id": 3,
-      "narration": "Di dasar sumur, Lembu Suro menyadari pengkhianatan yang menutup jalan keluarnya.",
-      "subtitle": "Pengkhianatan di dasar sumur",
-      "visual": "Sumur yang tertutup",
-      "sceneType": "lembuBuried",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "dust",
-          "count": 45,
-          "opacity": 0.7
-        }
-      ],
-      "camera": {
-        "preset": "tiltDown",
-        "zoom": 1.1
-      },
-      "transition": "fadeBlack"
-    },
-    {
-      "id": 4,
-      "narration": "Lapisan tanah menimbun tubuhnya perlahan, menyisakan gema napas di kegelapan.",
-      "subtitle": "Tertimbun tanah perlahan",
-      "visual": "Penimbunan bertahap",
-      "sceneType": "wellCollapse",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "dust",
-          "count": 35,
-          "opacity": 0.6
-        }
-      ],
-      "camera": {
-        "preset": "slowZoomIn",
-        "zoom": 1.06
-      },
-      "transition": "crossfade"
-    },
-    {
-      "id": 5,
-      "narration": "Amarahnya meledak menjadi aura merah menyala yang mengguncang dinding batu.",
-      "subtitle": "Amarah membara di gelap",
-      "visual": "Ledakan amarah gaib",
-      "sceneType": "lembuCurse",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "embers",
-          "count": 50,
-          "opacity": 0.85
+          "kind": "spark",
+          "count": 28,
+          "opacity": 0.5,
+          "area": [
+            0.15,
+            0.15,
+            0.85,
+            0.85
+          ]
         }
       ],
       "camera": {
         "preset": "pushIn",
         "zoom": 1.12
       },
-      "transition": "lightLeak"
-    },
-    {
-      "id": 6,
-      "narration": "Ia bersumpah bahwa seluruh wilayah Kerajaan Kediri akan menanggung balasan setimpal.",
-      "subtitle": "Sumpah balasan Kediri",
-      "visual": "Ritual sumpah kutukan",
-      "sceneType": "curseVow",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "embers",
-          "count": 40,
-          "opacity": 0.8
-        },
-        {
-          "kind": "smoke",
-          "count": 25,
-          "opacity": 0.5
-        }
-      ],
-      "camera": {
-        "preset": "static",
-        "zoom": 1.05
-      },
-      "transition": "maskReveal"
-    },
-    {
-      "id": 7,
-      "narration": "Gunung-gunung akan meletus hebat, memuntahkan lahar panas ke lembah-lembah subur.",
-      "subtitle": "Lahar membanjiri lembah",
-      "visual": "Letusan gunung berapi",
-      "sceneType": "kediriDisaster",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "smoke",
-          "count": 45,
-          "opacity": 0.7
-        },
-        {
-          "kind": "embers",
-          "count": 55,
-          "opacity": 0.9
-        }
-      ],
-      "camera": {
-        "preset": "pullOut",
-        "zoom": 1.06
-      },
       "transition": "zoomBlur"
     },
     {
-      "id": 8,
-      "narration": "Tanah berguncang keras, meruntuhkan bangunan dan mengubah ketenangan negeri menjadi kepanikan.",
-      "subtitle": "Gempa menghancurkan negeri",
-      "visual": "Guncangan bumi Kediri",
-      "sceneType": "quakeRuin",
+      "id": 3,
+      "narration": "Atasan menuntut inisiatif penuh, sementara administrasi, gudang, dan produksi menumpuk.",
+      "subtitle": "Karyawan serba bisa",
+      "visual": "Beban kerja menumpuk",
+      "sceneType": "allAroundWorkload",
       "map": null,
-      "characters": [],
-      "objects": [],
+      "characters": [
+        {
+          "who": "pria",
+          "action": "diam",
+          "x": 0.5,
+          "y": 0.84,
+          "scale": 0.6,
+          "facing": "depan",
+          "shirt": "#3b6e8c",
+          "hair": "#1f242d",
+          "skin": "#d6a17c"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "scroll",
+          "layer": "mid",
+          "x": 0.25,
+          "y": 0.55,
+          "scale": 0.8,
+          "action": "bob"
+        },
+        {
+          "kind": "basket",
+          "layer": "mid",
+          "x": 0.78,
+          "y": 0.6,
+          "scale": 0.85,
+          "action": "bob"
+        }
+      ],
       "effects": [
         {
           "kind": "dust",
-          "count": 55,
-          "opacity": 0.8
-        },
-        {
-          "kind": "smoke",
           "count": 30,
-          "opacity": 0.6
+          "opacity": 0.4,
+          "area": [
+            0.1,
+            0.3,
+            0.9,
+            0.9
+          ]
         }
       ],
       "camera": {
-        "preset": "cameraMove",
-        "zoom": 1.07
+        "preset": "slowZoomIn",
+        "zoom": 1.08
       },
-      "transition": "cut"
+      "transition": "cameraMove"
     },
     {
-      "id": 9,
-      "narration": "Konon, kutukan dahsyat itu diabadikan dalam letusan bersejarah Gunung Kelud.",
-      "subtitle": "Jejak Gunung Kelud",
-      "visual": "Peta Gunung Kelud",
-      "sceneType": "keludEruption",
-      "map": {
-        "lat": -7.93,
-        "lon": 112.308,
-        "label": "Gunung Kelud",
-        "zoom": 3
-      },
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "smoke",
-          "count": 35,
-          "opacity": 0.6
-        }
-      ],
-      "camera": {
-        "preset": "tiltUp",
-        "zoom": 1.06
-      },
-      "transition": "wipe"
-    },
-    {
-      "id": 10,
-      "narration": "Awan abu membumbung tinggi, menandai batas antara mitos dan realitas alam.",
-      "subtitle": "Kolom abu di angkasa",
-      "visual": "Kawah Kelud menyala",
-      "sceneType": "keludAshPlume",
-      "map": null,
-      "characters": [],
-      "objects": [],
-      "effects": [
-        {
-          "kind": "smoke",
-          "count": 40,
-          "opacity": 0.65
-        },
-        {
-          "kind": "embers",
-          "count": 25,
-          "opacity": 0.55
-        }
-      ],
-      "camera": {
-        "preset": "slowZoomOut",
-        "zoom": 1.04
-      },
-      "transition": "crossfade"
-    },
-    {
-      "id": 11,
-      "narration": "Hingga kini, kisah Lembu Suro terus hidup di Jawa Timur.",
-      "subtitle": "Legenda di Jawa Timur",
-      "visual": "Pegunungan berkabut",
-      "sceneType": "mountain",
-      "map": null,
-      "characters": [],
-      "objects": [
-        {
-          "kind": "cloud",
-          "layer": "sky",
-          "x": 0.22,
-          "y": 0.2,
-          "scale": 1.25,
-          "action": "float"
-        },
-        {
-          "kind": "cloud",
-          "layer": "sky",
-          "x": 0.78,
-          "y": 0.28,
-          "scale": 1.1,
-          "action": "float"
-        },
-        {
-          "kind": "bird",
-          "layer": "far",
-          "x": 0.5,
-          "y": 0.26,
-          "scale": 0.85,
-          "action": "fly"
-        },
-        {
-          "kind": "tree",
-          "layer": "front",
-          "x": 0.14,
-          "y": 0.88,
-          "scale": 1.15,
-          "action": "sway"
-        },
-        {
-          "kind": "tree",
-          "layer": "front",
-          "x": 0.86,
-          "y": 0.9,
-          "scale": 1.2,
-          "action": "sway"
-        }
-      ],
-      "effects": [
-        {
-          "kind": "fog",
-          "count": 25,
-          "opacity": 0.4
-        }
-      ],
-      "camera": {
-        "preset": "panLeft",
-        "zoom": 1.03
-      },
-      "transition": "crossfade"
-    },
-    {
-      "id": 12,
-      "narration": "Generasi demi generasi menuturkannya di sekitar api unggun dan balai desa.",
-      "subtitle": "Tuturan lintas generasi",
-      "visual": "Kampung di kaki gunung",
-      "sceneType": "village",
+      "id": 4,
+      "narration": "Temannya menyindir bahwa Budi selalu dipanggil saat kerja, namun dilupakan saat bonus.",
+      "subtitle": "Sindiran teman kerja",
+      "visual": "Dua rekan bicara",
+      "sceneType": "coworkerBanter",
       "map": null,
       "characters": [
         {
@@ -323,100 +157,137 @@
           "action": "bicara",
           "x": 0.35,
           "y": 0.82,
-          "scale": 0.55,
-          "facing": "depan"
+          "scale": 0.6,
+          "facing": "kanan",
+          "shirt": "#3b6e8c",
+          "hair": "#1f242d",
+          "skin": "#d6a17c"
         },
         {
-          "who": "anakLaki",
-          "action": "duduk",
-          "x": 0.62,
-          "y": 0.84,
-          "scale": 0.48,
-          "facing": "kiri"
+          "who": "pria",
+          "action": "bicara",
+          "x": 0.68,
+          "y": 0.82,
+          "scale": 0.55,
+          "facing": "kiri",
+          "shirt": "#7a6a53",
+          "hair": "#2d2a26",
+          "skin": "#c99672"
         }
       ],
       "objects": [
         {
-          "kind": "campfire",
-          "layer": "mid",
-          "x": 0.5,
-          "y": 0.86,
-          "scale": 1.1,
-          "action": "flicker"
-        },
-        {
-          "kind": "hut",
+          "kind": "lamp",
           "layer": "back",
-          "x": 0.2,
-          "y": 0.72,
+          "x": 0.5,
+          "y": 0.25,
           "scale": 1.0,
-          "action": "idle"
-        },
-        {
-          "kind": "tree",
-          "layer": "front",
-          "x": 0.9,
-          "y": 0.88,
-          "scale": 1.1,
-          "action": "sway"
+          "action": "flicker"
         }
       ],
       "effects": [
         {
-          "kind": "embers",
+          "kind": "fog",
           "count": 20,
-          "opacity": 0.5
+          "opacity": 0.25,
+          "area": [
+            0.0,
+            0.5,
+            1.0,
+            0.95
+          ]
         }
       ],
       "camera": {
-        "preset": "slowZoomIn",
-        "zoom": 1.04
+        "preset": "static",
+        "zoom": 1.0
       },
       "transition": "crossfade"
     },
     {
-      "id": 13,
-      "narration": "Apakah sekadar legenda, atau pengingat tentang janji dan pengkhianatan?",
-      "subtitle": "Cermin janji manusia",
-      "visual": "Pura sunyi malam",
-      "sceneType": "temple",
+      "id": 5,
+      "narration": "Menjelang pulang, atasan meminta lembur atas nama rasa memiliki tanpa bayaran.",
+      "subtitle": "Alasan rasa memiliki",
+      "visual": "Debat jam pulang",
+      "sceneType": "overtimeExcuse",
       "map": null,
-      "characters": [],
+      "characters": [
+        {
+          "who": "pria",
+          "action": "bicara",
+          "x": 0.3,
+          "y": 0.83,
+          "scale": 0.6,
+          "facing": "kanan",
+          "shirt": "#3b6e8c",
+          "hair": "#1f242d",
+          "skin": "#d6a17c"
+        },
+        {
+          "who": "pria",
+          "action": "bicara",
+          "x": 0.72,
+          "y": 0.83,
+          "scale": 0.6,
+          "facing": "kiri",
+          "shirt": "#8c3b4a",
+          "hair": "#3a3532",
+          "skin": "#d9a987"
+        }
+      ],
       "objects": [
         {
-          "kind": "moon",
-          "layer": "sky",
+          "kind": "candle",
+          "layer": "mid",
           "x": 0.5,
-          "y": 0.22,
-          "scale": 1.35,
-          "action": "pulse"
-        },
-        {
-          "kind": "torch",
-          "layer": "mid",
-          "x": 0.26,
-          "y": 0.82,
-          "scale": 1.05,
-          "action": "flicker"
-        },
-        {
-          "kind": "torch",
-          "layer": "mid",
-          "x": 0.74,
-          "y": 0.82,
-          "scale": 1.05,
+          "y": 0.65,
+          "scale": 0.8,
           "action": "flicker"
         }
       ],
       "effects": [
         {
-          "kind": "fireflies",
-          "count": 30,
-          "opacity": 0.7
+          "kind": "smoke",
+          "count": 22,
+          "opacity": 0.35,
+          "area": [
+            0.2,
+            0.2,
+            0.8,
+            0.8
+          ]
         }
       ],
       "camera": {
-        "preset": "slowZoomIn",
+        "preset": "pushIn",
+        "zoom": 1.15
+      },
+      "transition": "cut"
+    },
+    {
+      "id": 6,
+      "narration": "Untung milik bersama, rugi jadi salah karyawan, sementara kenaikan gaji tak pernah datang.",
+      "subtitle": "Ironi dunia kerja",
+      "visual": "Timbangan gaji timpang",
+      "sceneType": "ironyScale",
+      "map": null,
+      "characters": [],
+      "objects": [],
+      "effects": [
+        {
+          "kind": "embers",
+          "count": 36,
+          "opacity": 0.6,
+          "area": [
+            0.1,
+            0.2,
+            0.9,
+            0.9
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "pullOut",
         "zoom": 1.05
       },
       "transition": "fadeBlack"
