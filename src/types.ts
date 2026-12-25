@@ -6,6 +6,7 @@ export type SceneType =
   | "kaabaBuild"
   | "saiHills"
   | "zamzamSpring"
+  | "pencuriDikejar"
 ;
 
 export type MapPoint = { lat: number; lon: number; label?: string };

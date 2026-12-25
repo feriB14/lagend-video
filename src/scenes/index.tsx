@@ -43,6 +43,7 @@ import { YarmukChargeScene } from "./YarmukChargeScene";
 import { KaabaBuildScene } from "./KaabaBuildScene";
 import { SaiHillsScene } from "./SaiHillsScene";
 import { ZamzamSpringScene } from "./ZamzamSpringScene";
+import { PencuriDikejarScene } from "./PencuriDikejarScene";
 
 const SCENE_MAP: Record<string, React.FC<any>> = {
   sea: SeaScene,
@@ -86,6 +87,7 @@ const SCENE_MAP: Record<string, React.FC<any>> = {
   kaabaBuild: KaabaBuildScene,
   saiHills: SaiHillsScene,
   zamzamSpring: ZamzamSpringScene,
+  pencuriDikejar: PencuriDikejarScene,
 };
 
 export { SceneSpeedProvider, SceneMetaProvider };
